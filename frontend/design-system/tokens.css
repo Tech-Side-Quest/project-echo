@@ -1,0 +1,105 @@
+/* ==========================================================================
+   EDITORIAL INSTRUMENT · tokens.css
+   Framework-independent design tokens. Every other file reads these.
+   Change the brand here, nowhere else.
+   ========================================================================== */
+
+:root {
+  /* -- Colour: foundation ------------------------------------------------- */
+  --canvas: #F5F3EB;      /* warm off-white. The page. Dominant. */
+  --surface: #FFFDF7;     /* paper white. Panels, cards, inputs. */
+  --ink: #171717;         /* near black. Text, borders, shadows. */
+  --ink-2: #3A3A38;       /* secondary text. Still AA on canvas/surface. */
+  --ink-3: #5E5C57;       /* tertiary text: captions, units. AA for >= 14px bold / 18px. */
+  --muted: #D6D3CB;       /* warm grey. Dividers inside panels, disabled fills. */
+  --muted-2: #E9E6DC;     /* faint fill for zebra rows and wells. */
+
+  /* -- Colour: brand + semantic ------------------------------------------ */
+  --accent: #E5FA42;      /* acid yellow. Primary metric, selected control, primary action. */
+  --secondary: #B8B5F5;   /* periwinkle. Secondary highlight, categorical. */
+  --positive: #B9EDC0;    /* mint. OK / live / pass. */
+  --warning: #FFD166;     /* amber. Degraded / stale / attention. */
+  --error: #FF7676;       /* coral. Failure / blocked. */
+  --info: #A8D8FF;        /* sky. Neutral information, links to data. */
+
+  /* -- Categorical series (charts, detection overlays). In this order. ---- */
+  --cat-1: #E5FA42;
+  --cat-2: #B8B5F5;
+  --cat-3: #B9EDC0;
+  --cat-4: #FFD166;
+  --cat-5: #FF7676;
+  --cat-6: #A8D8FF;
+  --cat-7: #FFA96B;
+  --cat-8: #F2A7D8;
+  --cat-9: #7FE3D2;
+  --cat-10: #D9C2A0;
+
+  /* -- Geometry ------------------------------------------------------------ */
+  --bw: 2px;                              /* the border width. */
+  --bw-heavy: 3px;                        /* structural frames (viewport). */
+  --border: var(--bw) solid var(--ink);
+  --border-heavy: var(--bw-heavy) solid var(--ink);
+  --border-hair: 1px solid var(--ink);
+  --divider: var(--bw) solid var(--ink);
+  --radius: 2px;
+  --radius-0: 0;
+  --radius-4: 4px;
+
+  /* Hard offset shadows. Never blurred. Use on: primary metric, pressed-able
+     controls, floating layers. Never on nested children. */
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
+  --shadow-none: 0 0 0 var(--ink);
+
+  /* -- Spacing: 8px grid (4px half-step for dense data) ------------------- */
+  --s-0: 0;
+  --s-half: 4px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-8: 64px;
+
+  /* -- Type families -------------------------------------------------------- */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-text: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  /* -- Type scale (px; tuned for screen recording legibility) ------------- */
+  --t-micro: 11px;     /* annotation labels, axis ticks. Uppercase mono only. */
+  --t-xs: 12px;
+  --t-sm: 13px;
+  --t-base: 15px;
+  --t-md: 17px;
+  --t-lg: 21px;
+  --t-xl: 28px;
+  --t-2xl: 40px;
+  --t-3xl: 56px;
+  --t-4xl: 80px;
+  --t-5xl: 112px;
+
+  --lh-tight: 0.92;
+  --lh-snug: 1.15;
+  --lh-text: 1.5;
+  --track-caps: 0.08em;   /* letter-spacing for uppercase labels */
+  --track-tight: -0.03em; /* for oversized display numerals */
+
+  /* -- Motion: short, linear-ish, purposeful ------------------------------ */
+  --t-fast: 80ms;
+  --t-med: 140ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* -- Layers --------------------------------------------------------------- */
+  --z-base: 0;
+  --z-overlay: 10;
+  --z-drawer: 40;
+  --z-toast: 60;
+  --z-modal: 80;
+  --z-tooltip: 100;
+
+  /* -- Focus ---------------------------------------------------------------- */
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}

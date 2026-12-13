@@ -1,0 +1,54 @@
+# --- Secrets: never commit ----------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Runtime data: personal snapshots, memory, audio, recordings -----------
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+recordings/
+evaluation/recordings/
+evaluation/labels/*.local.json
+*.wav
+*.mp3
+*.m4a
+*.mov
+*.mp4
+*.m4v
+*.mkv
+*.avi
+*.webm
+echo-export-*.json
+
+# --- Model weights and engine binary (fetched by ./setup.sh, checksum pinned)
+models/*.cact
+models/engine/
+models/whisper/
+models/tts/
+
+# --- Python / tooling -------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+
+# --- Generated voice samples (regenerate with scripts/voice_bench.py samples) ---
+output/voice_comparison/**/*.wav
+
+# --- Episode production material: kept locally, not part of the app ---------
+docs/TECH_SIDE_QUEST_EP003.md
+docs/EP003_CODE_HIGHLIGHTS.md
+docs/DEMO_REHEARSAL.md
+docs/PRODUCTION_REPORT.md
+scripts/make_snippets.py
+scripts/ui_snapshot.py
+output/
+shots/

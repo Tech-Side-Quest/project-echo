@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO · local desk agent</title>
+<link rel="stylesheet" href="/static/design-system/tokens.css">
+<link rel="stylesheet" href="/static/design-system/typography.css">
+<link rel="stylesheet" href="/static/design-system/layout.css">
+<link rel="stylesheet" href="/static/design-system/components.css">
+<link rel="stylesheet" href="/static/css/echo.css">
+</head>
+<body>
+<div id="app" class="echo">
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="hdr">
+    <div class="brand">
+      <div class="brand__mark">ECHO</div>
+      <div class="brand__sub t-micro">LOCAL DESK AGENT · TECH SIDE QUEST 003</div>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" data-chip="camera"><b>CAMERA</b><i>—</i></span>
+      <span class="chip" data-chip="mirage"><b>MIRAGE</b><i>—</i></span>
+      <span class="chip" data-chip="whistle"><b>WHISTLE</b><i>—</i></span>
+      <span class="chip" data-chip="needle"><b>NEEDLE</b><i>—</i></span>
+      <span class="chip" data-chip="discord"><b>DISCORD</b><i>—</i></span>
+      <span class="chip" data-chip="mic"><b>MIC</b><i>—</i></span>
+    </div>
+    <div class="hdr__actions">
+      <button class="ds-btn ds-btn--sm" id="btnPrivacy" title="Pause camera + microphone">PRIVACY OFF</button>
+      <button class="ds-btn ds-btn--sm" id="btnCalib">CALIBRATE</button>
+      <button class="ds-btn ds-btn--sm" id="btnSettings">SETTINGS</button>
+      <button class="ds-btn ds-btn--sm ds-btn--ink" id="btnPresent">PRESENT</button>
+      <div class="clock t-mono" id="clock">--:--:--</div>
+    </div>
+  </header>
+
+  <div class="boot" id="boot"></div>
+
+  <!-- ============================== MAIN GRID ============================== -->
+  <main class="grid">
+
+    <!-- live perception -->
+    <section class="panel panel--view" id="pView" data-stage="perception">
+      <div class="panel__head">
+        <span class="idx">01</span><h2>LIVE PERCEPTION</h2>
+        <span class="input-badge" id="inputBadge">—</span>
+        <div class="toggles">
+          <label class="tog"><input type="checkbox" id="tgDet" checked><span>DETECTIONS</span></label>
+          <label class="tog"><input type="checkbox" id="tgMask"><span>MASKS</span></label>
+          <label class="tog"><input type="checkbox" id="tgZones" checked><span>ZONES</span></label>
+          <label class="tog"><input type="checkbox" id="tgLabels" checked><span>LABELS</span></label>
+        </div>
+      </div>
+      <div class="view" id="viewWrap">
+        <canvas id="cv"></canvas>
+        <div class="view__empty" id="viewEmpty">Waiting for the camera…</div>
+        <div class="view__hud t-mono" id="hud"></div>
+      </div>
+      <div class="view__foot t-mono" id="viewFoot">—</div>
+    </section>
+
+    <!-- object memory -->
+    <section class="panel panel--objects" id="pObjects" data-stage="memory">
+      <div class="panel__head"><span class="idx">02</span><h2>OBJECT MEMORY</h2>
+        <button class="ds-btn ds-btn--sm ds-btn--primary" id="btnEnroll">+ ENROLL</button></div>
+      <div class="objects" id="objects"></div>
+    </section>
+
+    <!-- voice + agent trace -->
+    <section class="panel panel--agent" id="pAgent" data-stage="agent">
+      <div class="panel__head"><span class="idx">03</span><h2>VOICE · AGENT TRACE</h2>
+        <span class="router t-micro" id="routerTag">—</span></div>
+      <div class="voice">
+        <button class="ptt" id="ptt" title="Hold to talk (or hold SPACE)"><span class="ptt__dot"></span><span class="ptt__txt">HOLD TO TALK</span></button>
+        <canvas id="wave" class="wave"></canvas>
+        <div class="voice__state t-mono" id="voiceState">idle</div>
+      </div>
+      <form class="cmd" id="cmdForm" autocomplete="off">
+        <input class="ds-input" id="cmdInput" placeholder="or type: where is my wallet? · mera wallet gayab ho jaaye toh discord pe bata dena" maxlength="300">
+        <button class="ds-btn ds-btn--ink" type="submit">SEND</button>
+      </form>
+      <ol class="trace" id="trace">
+        <li data-step="VOICE INPUT"><b>VOICE INPUT</b><span></span></li>
+        <li data-step="TRANSCRIPT"><b>TRANSCRIPT</b><span></span></li>
+        <li data-step="TOOL SELECTION"><b>TOOL SELECTION</b><span></span></li>
+        <li data-step="VALIDATED ARGUMENTS"><b>VALIDATED ARGUMENTS</b><span></span></li>
+        <li data-step="EXECUTION"><b>EXECUTION</b><span></span></li>
+        <li data-step="RESULT"><b>RESULT</b><span></span></li>
+      </ol>
+    </section>
+
+    <!-- rules -->
+    <section class="panel panel--rules" id="pRules" data-stage="rules">
+      <div class="panel__head"><span class="idx">04</span><h2>WATCH RULES</h2><span class="t-micro" id="rulesCount"></span></div>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <!-- events timeline -->
+    <section class="panel panel--events" id="pEvents" data-stage="events">
+      <div class="panel__head"><span class="idx">05</span><h2>EVENTS</h2>
+        <div class="ds-seg" id="evFilter"><button class="on" data-f="all">ALL</button><button data-f="alerts">ALERTS</button><button data-f="states">STATES</button></div></div>
+      <ol class="events" id="events"></ol>
+    </section>
+
+    <!-- notifications -->
+    <section class="panel panel--notes" id="pNotes" data-stage="alerts">
+      <div class="panel__head"><span class="idx">06</span><h2>NOTIFICATIONS</h2><span class="t-micro" id="outboxCounts"></span></div>
+      <ol class="notes" id="notes"></ol>
+    </section>
+
+    <!-- performance -->
+    <section class="panel panel--perf" id="pPerf" data-stage="performance">
+      <div class="panel__head"><span class="idx">07</span><h2>PERFORMANCE</h2><span class="t-micro">MEASURED · ROLLING 300</span></div>
+      <div class="perf" id="perf"></div>
+    </section>
+
+    <!-- voice lab -->
+    <section class="panel panel--voice" id="pVoice" data-stage="voice">
+      <div class="panel__head"><span class="idx">08</span><h2>VOICE LAB</h2>
+        <span class="t-micro" id="vlStatus">—</span>
+        <button class="ds-btn ds-btn--sm" id="vlRefresh">REFRESH</button></div>
+      <div class="vl">
+        <!-- engine -->
+        <div class="vl__col">
+          <h4 class="vl__h">ENGINE</h4>
+          <div class="vl__row">
+            <label class="ds-field"><span class="t-micro">ENGINE</span><select class="ds-select ds-select--sm" id="vlEngine"></select></label>
+            <label class="ds-field"><span class="t-micro">VOICE</span><select class="ds-select ds-select--sm" id="vlVoice"></select></label>
+          </div>
+          <div class="vl__note t-mono" id="vlEngineNote"></div>
+          <button class="ds-btn ds-btn--sm ds-btn--primary" id="vlActivate">USE THIS ENGINE FOR ECHO</button>
+          <dl class="vl__kv t-mono" id="vlKv"></dl>
+          <div class="vl__row">
+            <label class="ds-field"><span class="t-micro">RATE <b id="vlRateV"></b></span><input type="range" id="vlRate" min="0.75" max="1.35" step="0.05"></label>
+            <label class="ds-field"><span class="t-micro">VOLUME <b id="vlVolV"></b></span><input type="range" id="vlVol" min="0" max="1" step="0.05"></label>
+          </div>
+          <div class="vl__row">
+            <label class="ds-field"><span class="t-micro">PERSONALITY</span><select class="ds-select ds-select--sm" id="vlPersona"></select></label>
+            <label class="ds-field"><span class="t-micro">TEXT PROFILE</span><select class="ds-select ds-select--sm" id="vlProfile"></select></label>
+          </div>
+        </div>
+        <!-- test phrase -->
+        <div class="vl__col">
+          <h4 class="vl__h">TEST PHRASE</h4>
+          <textarea class="ds-textarea vl__text" id="vlText" maxlength="400">Bhai, wallet gayab hai. Last seen at 8:35 PM near the laptop.</textarea>
+          <div class="vl__row vl__btns">
+            <button class="ds-btn ds-btn--sm ds-btn--ink" id="vlPlay" title="Speak through ECHO's speakers (mic is suppressed while it talks)">PLAY ON SPEAKERS</button>
+            <button class="ds-btn ds-btn--sm" id="vlSynth" title="Synthesize and play in this browser tab">PLAY IN BROWSER</button>
+            <button class="ds-btn ds-btn--sm" id="vlStop">STOP</button>
+          </div>
+          <div class="vl__norm">
+            <div><span class="t-micro">ORIGINAL</span><p id="vlOrig">—</p></div>
+            <div><span class="t-micro">SPOKEN AS (<i id="vlProf">—</i>)</span><p id="vlNorm">—</p></div>
+            <div class="vl__steps t-mono" id="vlSteps"></div>
+          </div>
+          <audio id="vlAudio" controls preload="none"></audio>
+          <div class="vl__note t-mono" id="vlResult"></div>
+        </div>
+        <!-- pronunciation dictionary -->
+        <div class="vl__col">
+          <h4 class="vl__h">PRONUNCIATION DICTIONARY</h4>
+          <div class="vl__note t-mono">Whole-word, case-insensitive. Applied before every engine's normalizer. Facts are never rewritten: only how a word is said.</div>
+          <div class="vl__dict" id="vlDict"></div>
+          <div class="vl__row vl__btns">
+            <button class="ds-btn ds-btn--sm" id="vlDictAdd">+ ADD WORD</button>
+            <button class="ds-btn ds-btn--sm ds-btn--primary" id="vlDictSave">SAVE</button>
+            <button class="ds-btn ds-btn--sm" id="vlCacheClear" title="Clear cached synthesized utterances">CLEAR AUDIO CACHE</button>
+          </div>
+          <div class="vl__note t-mono" id="vlCache"></div>
+        </div>
+      </div>
+      <!-- comparison -->
+      <div class="vl__cmp">
+        <div class="vl__cmphead">
+          <h4 class="vl__h">COMPARE</h4>
+          <div class="ds-seg" id="vlCmpMode"><button class="on" data-m="samples">BENCHMARK SAMPLES</button><button data-m="custom">CUSTOM PHRASE</button></div>
+          <span class="vl__samplectl" id="vlSampleCtl">
+            <select class="ds-select ds-select--sm" id="vlSent"></select>
+            <select class="ds-select ds-select--sm" id="vlFmt"></select>
+          </span>
+          <span class="vl__customctl" id="vlCustomCtl" hidden>
+            <span id="vlCmpEngines"></span>
+            <button class="ds-btn ds-btn--sm ds-btn--ink" id="vlCmpRun">SYNTHESIZE ALL</button>
+          </span>
+        </div>
+        <div class="vl__note t-mono" id="vlCmpNote"></div>
+        <div class="vl__grid" id="vlCmpGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr t-micro">
+    <span>ALL INFERENCE LOCAL · MIRAGE · WHISTLE · NEEDLE (CACTUS)</span>
+    <span id="ftrRight">127.0.0.1 ONLY</span>
+  </footer>
+</div>
+
+<!-- ============================== PRESENTATION ============================== -->
+<div class="present" id="present" hidden>
+  <div class="present__bar">
+    <div class="ds-seg" id="aspectSeg"><button class="on" data-a="16x9">16:9</button><button data-a="9x16">9:16</button></div>
+    <div class="present__stages" id="stageBtns"></div>
+    <label class="tog"><input type="checkbox" id="tgSafe"><span>SAFE AREA</span></label>
+    <button class="ds-btn ds-btn--sm" id="btnExitPresent">EXIT (ESC)</button>
+  </div>
+  <div class="present__stagewrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <div class="stage__safe" id="stageSafe"></div>
+      <div class="stage__title"><span class="stage__num t-mono" id="stageNum">01</span><span class="stage__name" id="stageName">LIVE PERCEPTION</span></div>
+      <div class="stage__body" id="stageBody"></div>
+      <div class="stage__foot t-mono" id="stageFoot">ECHO · LIVE DATA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== MODALS ============================== -->
+<dialog class="modal" id="mEnroll">
+  <div class="modal__head"><h3>ENROLL AN OBJECT</h3><button class="ds-btn ds-btn--sm" data-close>CLOSE</button></div>
+  <div class="modal__body">
+    <div class="row">
+      <input class="ds-input" id="enrollName" placeholder="name, e.g. wallet" maxlength="40">
+      <button class="ds-btn ds-btn--primary" id="enrollPropose">FIND CANDIDATES</button>
+    </div>
+    <p class="hint">Put the object on the desk where the camera sees it, then pick the right box, or draw one on the frame.
+      ECHO stores reference crops only (no faces, no identities).</p>
+    <div class="cands" id="enrollCands"></div>
+    <div class="enroll-draw">
+      <canvas id="enrollCanvas"></canvas>
+      <p class="hint t-mono" id="enrollDrawHint">Drag on the frame to draw a box manually.</p>
+    </div>
+    <label class="tog"><input type="checkbox" id="enrollOnDesk" checked><span>OBJECT IS ON THE DESK NOW (USE THIS POSITION AS ITS FIRST LOCATION)</span></label>
+  </div>
+  <div class="modal__foot"><button class="ds-btn" id="enrollCancel">CANCEL</button><button class="ds-btn ds-btn--primary" id="enrollConfirm" disabled>CONFIRM</button></div>
+</dialog>
+
+<dialog class="modal modal--wide" id="mCalib">
+  <div class="modal__head"><h3>DESK CALIBRATION</h3><button class="ds-btn ds-btn--sm" data-close>CLOSE</button></div>
+  <div class="modal__body">
+    <div class="ds-seg" id="calibTool">
+      <button class="on" data-t="desk">DESK REGION (CLICK POINTS)</button><button data-t="zone">ZONE (DRAG)</button><button data-t="exclusion">EXCLUSION (DRAG)</button>
+    </div>
+    <div class="calib"><canvas id="calibCanvas"></canvas></div>
+    <div class="row">
+      <input class="ds-input ds-input--sm" id="zoneName" placeholder="zone name, e.g. charging zone" maxlength="40">
+      <button class="ds-btn ds-btn--sm" id="calibUndo">UNDO</button>
+      <button class="ds-btn ds-btn--sm" id="calibClear">CLEAR</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="calibBg"><span>CAPTURE BACKGROUND NOW (DESK MUST BE CLEAR OF ENROLLED OBJECTS) — STRONGLY RECOMMENDED: LETS ECHO TELL "GONE" FROM "COVERED"</span></label>
+    <div class="zlist t-mono" id="zoneList"></div>
+    <div class="row">
+      <label class="t-micro">CAMERA SOURCE</label>
+      <select class="ds-select" id="camSelect"></select>
+      <button class="ds-btn ds-btn--sm" id="camRefresh" title="list connected cameras again (a newly plugged USB webcam appears here)">REFRESH</button>
+      <select class="ds-select" id="camRes" title="capture resolution (the nearest mode the camera supports is used)">
+        <option value="640x480">640×480</option><option value="1280x720">1280×720</option><option value="1920x1080">1920×1080</option>
+      </select>
+      <input class="ds-input ds-input--sm" id="camFps" type="number" min="1" max="60" step="1" title="frames per second, where the camera supports it" style="width:72px">
+      <button class="ds-btn ds-btn--sm" id="camApply">APPLY</button>
+    </div>
+    <div class="zlist t-mono" id="camStatus">—</div>
+  </div>
+  <div class="modal__foot"><button class="ds-btn ds-btn--primary" id="calibSave">SAVE CALIBRATION</button></div>
+</dialog>
+
+<dialog class="modal modal--wide" id="mSettings">
+  <div class="modal__head"><h3>SETTINGS</h3><button class="ds-btn ds-btn--sm" data-close>CLOSE</button></div>
+  <div class="modal__body settings" id="settingsBody"></div>
+  <div class="modal__foot">
+    <button class="ds-btn ds-btn--danger" id="delSnapshots">DELETE SNAPSHOTS</button>
+    <button class="ds-btn ds-btn--danger" id="delEvents">DELETE EVENT HISTORY</button>
+    <button class="ds-btn ds-btn--danger" id="delAll">DELETE ALL MEMORY</button>
+    <a class="ds-btn" href="/api/export" download>EXPORT MEMORY (JSON)</a>
+  </div>
+</dialog>
+
+<dialog class="modal" id="mConfirm">
+  <div class="modal__head"><h3>CONFIRM</h3></div>
+  <div class="modal__body"><p id="confirmText"></p></div>
+  <div class="modal__foot"><button class="ds-btn" id="confirmNo">CANCEL</button><button class="ds-btn ds-btn--primary" id="confirmYes">CONFIRM</button></div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

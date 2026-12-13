@@ -1,0 +1,2190 @@
+{
+ "video": "synthetic_photo.mp4",
+ "kind": "SYNTHETIC",
+ "object_source": "photo: w0.jpg",
+ "background_source": "photo: demo_desk.jpg",
+ "settings": {
+  "idle_s": 1.0,
+  "burst_s": 0.3,
+  "background_reference": true,
+  "backends": "histogram,orb,size,label,continuity,anchor,background",
+  "state": {
+   "present_confirm_hits": 3,
+   "missing_candidate_misses": 3,
+   "confirm_missing_misses": 6,
+   "confirm_missing_s": 8.0,
+   "reappear_confirm_hits": 3,
+   "move_threshold": 0.08,
+   "move_confirm_hits": 2,
+   "occlusion_timeout_s": 120.0,
+   "camera_gap_s": 3.0
+  }
+ },
+ "observations": 164,
+ "mirage_ms_avg": 359.3,
+ "per_observation": {
+  "scored": 145,
+  "agree": 97,
+  "accuracy": 0.669,
+  "found_while_absent": 0,
+  "absent_while_present": 48,
+  "occluded_obs": 19,
+  "occluded_not_called_absent_or_found": 19
+ },
+ "expectations": [
+  {
+   "expected": "CONFIRMED_MISSING",
+   "truth_change_at": 34.0,
+   "detected_at": 42.1,
+   "latency_s": 8.1,
+   "ok": true
+  },
+  {
+   "expected": "REAPPEARED",
+   "truth_change_at": 52.0,
+   "detected_at": null,
+   "latency_s": null,
+   "ok": false
+  },
+  {
+   "expected": "MOVED",
+   "truth_change_at": 62.0,
+   "detected_at": null,
+   "latency_s": null,
+   "ok": false
+  }
+ ],
+ "false_confirmed_missing": [],
+ "alerts_enqueued": [
+  {
+   "title": "BHAI, WALLET GAYAB HAI. \ud83d\udc80",
+   "status": "pending",
+   "episode": "a7f53b4f-1797086535385"
+  }
+ ],
+ "transitions": [
+  {
+   "vt": 11.6,
+   "from": "ENROLLED",
+   "to": "PRESENT",
+   "reason": "3 consecutive matching observations; position established"
+  },
+  {
+   "vt": 20.3,
+   "from": "PRESENT",
+   "to": "OCCLUSION_POSSIBLE",
+   "reason": "something is covering the last confirmed location (the last location shows neither the object (NCC 0.56) nor the empty desk (NCC 0.07): covered, partly covered or replaced); not counted as a disappearance"
+  },
+  {
+   "vt": 26.3,
+   "from": "OCCLUSION_POSSIBLE",
+   "to": "PRESENT",
+   "reason": "visible again after a possible occlusion"
+  },
+  {
+   "vt": 34.6,
+   "from": "PRESENT",
+   "to": "MISSING_CANDIDATE",
+   "reason": "3 consecutive valid observations without a match at the last confirmed location (the empty desk is visible where it was (background NCC 0.99))"
+  },
+  {
+   "vt": 42.1,
+   "from": "MISSING_CANDIDATE",
+   "to": "CONFIRMED_MISSING",
+   "reason": "not visible for 8.1 s across 28 valid observations; the object is no longer visible to the camera"
+  }
+ ],
+ "rows": [
+  {
+   "vt": 11.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 11.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 11.6,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 11.9,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 12.2,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 12.5,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 12.8,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 13.1,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 13.4,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 13.7,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 14.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 14.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 14.6,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 14.9,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 15.2,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 15.5,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 15.8,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 16.1,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 16.4,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 16.7,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 17.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 17.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 18.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 19.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 20.3,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.211,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "heavy_motion",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.563
+   }
+  },
+  {
+   "vt": 20.6,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.221,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 20.9,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.207,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 21.2,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.161,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.075,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 21.5,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.142,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 21.8,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.253,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.565
+   }
+  },
+  {
+   "vt": 22.1,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "occlusion",
+   "score": 0.23,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "coverage": 0.893,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 22.4,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.211,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.075,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 22.7,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.221,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.075,
+    "anchor_ncc": 0.565
+   }
+  },
+  {
+   "vt": 23.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "occlusion",
+   "score": 0.141,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "coverage": 0.893,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 23.3,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.243,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.563
+   }
+  },
+  {
+   "vt": 23.6,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.14,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 23.9,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.14,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 24.2,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.142,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.073,
+    "anchor_ncc": 0.562
+   }
+  },
+  {
+   "vt": 24.5,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.229,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.073,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 24.8,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.249,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.564
+   }
+  },
+  {
+   "vt": 25.1,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.138,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.563
+   }
+  },
+  {
+   "vt": 25.4,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.22,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.074,
+    "anchor_ncc": 0.563
+   }
+  },
+  {
+   "vt": 25.7,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.139,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.075,
+    "anchor_ncc": 0.563
+   }
+  },
+  {
+   "vt": 26.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "heavy_motion",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 26.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 26.6,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 26.9,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 27.2,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 27.5,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 27.8,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 28.1,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.98,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.834,
+    "orb_inliers": 185.0,
+    "orb": 1.0,
+    "size": 0.579,
+    "label": 0.0,
+    "continuity": 0.897
+   }
+  },
+  {
+   "vt": 28.4,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 28.7,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 29.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 29.3,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 29.6,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 29.9,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 30.2,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 30.5,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 30.8,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 31.1,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 31.4,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 31.7,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 32.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 33.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 1.0
+   }
+  },
+  {
+   "vt": 34.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.212,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 34.3,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.129,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 34.6,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.222,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 34.9,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.229,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 35.2,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.134,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 35.5,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.216,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 35.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.213,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 36.1,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.235,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 36.4,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.235,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 36.7,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.239,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 37.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.127,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 37.3,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.231,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 37.6,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.234,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 37.9,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.236,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 38.2,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.238,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 38.5,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.135,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 38.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.296,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 39.1,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.25,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 39.4,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.135,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.19
+   }
+  },
+  {
+   "vt": 39.7,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.221,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 40.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.137,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.19
+   }
+  },
+  {
+   "vt": 40.3,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.228,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 40.6,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.136,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 40.9,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.131,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 41.2,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.214,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 41.5,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.129,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 41.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.132,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 42.1,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.129,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 42.4,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.133,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 42.7,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.13,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 43.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.137,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 43.3,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.135,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 43.6,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.226,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 43.9,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.222,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 44.2,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.232,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.196
+   }
+  },
+  {
+   "vt": 44.5,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.246,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 44.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.134,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 45.1,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.211,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 45.4,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.293,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 45.7,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.197,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 46.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.198,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 46.3,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.167,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 46.6,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.135,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 46.9,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.132,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 47.2,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.209,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 47.5,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.13,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 47.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.226,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 48.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.131,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 49.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.136,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 50.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.222,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.195
+   }
+  },
+  {
+   "vt": 51.8,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.207,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 52.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.164,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 53.1,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.203,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 53.4,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.249,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 53.7,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.232,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 54.0,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.209,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 54.3,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.228,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 54.6,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.165,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 54.9,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.269,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 55.2,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.269,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 55.5,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.219,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.19
+   }
+  },
+  {
+   "vt": 55.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.167,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 56.1,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.217,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 56.4,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.213,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 56.7,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.21,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.188
+   }
+  },
+  {
+   "vt": 57.0,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.237,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.189
+   }
+  },
+  {
+   "vt": 57.3,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.25,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 57.6,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.169,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 57.9,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.165,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 58.2,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.252,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.19
+   }
+  },
+  {
+   "vt": 58.5,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.167,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 58.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.196,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.19
+   }
+  },
+  {
+   "vt": 59.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.214,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 60.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.171,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 61.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.215,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 62.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.131,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 63.1,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.129,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 63.4,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.243,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 63.7,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.242,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 64.0,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.262,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 64.3,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.214,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 64.6,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.212,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.191
+   }
+  },
+  {
+   "vt": 64.9,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.129,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 65.2,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.171,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.99,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 65.5,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.206,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 65.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.218,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 66.1,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.207,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 66.4,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.213,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 66.7,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.181,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 67.0,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.221,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.194
+   }
+  },
+  {
+   "vt": 67.3,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.174,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 67.6,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.131,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 67.9,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.132,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 68.2,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.221,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 68.5,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.249,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 68.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.132,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.193
+   }
+  },
+  {
+   "vt": 69.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.213,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.192
+   }
+  },
+  {
+   "vt": 70.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.132,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.195
+   }
+  },
+  {
+   "vt": 71.8,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.216,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.991,
+    "anchor_ncc": 0.195
+   }
+  }
+ ]
+}

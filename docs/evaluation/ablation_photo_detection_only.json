@@ -1,0 +1,2722 @@
+{
+ "video": "synthetic_photo.mp4",
+ "kind": "SYNTHETIC",
+ "object_source": "photo: w0.jpg",
+ "background_source": "photo: demo_desk.jpg",
+ "settings": {
+  "idle_s": 1.0,
+  "burst_s": 0.3,
+  "background_reference": true,
+  "backends": "histogram,orb,size,label,continuity",
+  "state": {
+   "present_confirm_hits": 3,
+   "missing_candidate_misses": 3,
+   "confirm_missing_misses": 6,
+   "confirm_missing_s": 8.0,
+   "reappear_confirm_hits": 3,
+   "move_threshold": 0.08,
+   "move_confirm_hits": 2,
+   "occlusion_timeout_s": 120.0,
+   "camera_gap_s": 3.0
+  }
+ },
+ "observations": 204,
+ "mirage_ms_avg": 410.0,
+ "per_observation": {
+  "scored": 184,
+  "agree": 2,
+  "accuracy": 0.011,
+  "found_while_absent": 0,
+  "absent_while_present": 0,
+  "occluded_obs": 20,
+  "occluded_not_called_absent_or_found": 20
+ },
+ "expectations": [
+  {
+   "expected": "CONFIRMED_MISSING",
+   "truth_change_at": 34.0,
+   "detected_at": null,
+   "latency_s": null,
+   "ok": false
+  },
+  {
+   "expected": "REAPPEARED",
+   "truth_change_at": 52.0,
+   "detected_at": null,
+   "latency_s": null,
+   "ok": false
+  },
+  {
+   "expected": "MOVED",
+   "truth_change_at": 62.0,
+   "detected_at": null,
+   "latency_s": null,
+   "ok": false
+  }
+ ],
+ "false_confirmed_missing": [],
+ "alerts_enqueued": [],
+ "transitions": [],
+ "rows": [
+  {
+   "vt": 11.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.222,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 11.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 11.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.151,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 11.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 12.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.192,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 12.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.227,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 12.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 13.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.206,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 13.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.182,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 13.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 14.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 14.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 14.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 14.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.223,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 15.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 15.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 15.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 16.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.213,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 16.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 16.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.218,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 17.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.226,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 17.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.238,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 17.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 17.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.218,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 18.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 18.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 18.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.135,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 19.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 19.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 19.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.212,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 20.0,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.142,
+   "state": "ENROLLED",
+   "quality": "heavy_motion",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 20.3,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.194,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 20.6,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.215,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 20.9,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.175,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 21.2,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.141,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 21.5,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.141,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 21.8,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.237,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 22.1,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "occlusion",
+   "score": 0.223,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "coverage": 0.902,
+    "anchor_ncc": 0.0
+   }
+  },
+  {
+   "vt": 22.4,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.204,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 22.7,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.14,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 23.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "occlusion",
+   "score": 0.142,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "coverage": 0.902,
+    "anchor_ncc": 0.0
+   }
+  },
+  {
+   "vt": 23.3,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.226,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 23.6,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.14,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 23.9,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.14,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 24.2,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.142,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 24.5,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.213,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 24.8,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.233,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 25.1,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.138,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 25.4,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.204,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 25.7,
+   "truth": "occluded",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.138,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 26.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "heavy_motion",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 26.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 26.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.213,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 26.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 27.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.209,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 27.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.146,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 27.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.243,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 28.1,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.891,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.668,
+    "orb_inliers": 180.0,
+    "orb": 1.0,
+    "size": 0.581,
+    "label": 0.0,
+    "continuity": 0.909
+   }
+  },
+  {
+   "vt": 28.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.222,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 28.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 29.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.135,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 29.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 29.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 29.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 30.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 30.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 30.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.209,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 31.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 31.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.214,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 31.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 32.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.208,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 32.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.221,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 32.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 32.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 33.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.208,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 33.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.204,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 33.8,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.889,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.665,
+    "orb_inliers": 176.0,
+    "orb": 1.0,
+    "size": 0.581,
+    "label": 0.0,
+    "continuity": 0.909
+   }
+  },
+  {
+   "vt": 34.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.216,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 34.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 34.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.12,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 35.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.125,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 35.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.124,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 35.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.276,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 35.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.214,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 36.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 36.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 36.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.235,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 37.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 37.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.211,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 37.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 38.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 38.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 38.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.211,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 38.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 39.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 39.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 39.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.22,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 40.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.129,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 40.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.206,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 40.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 41.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.213,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 41.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.129,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 41.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.242,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 41.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 42.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.229,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 42.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.133,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 42.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.23,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 43.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 43.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 43.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 44.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.172,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 44.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.217,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 44.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 44.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.23,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 45.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.125,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 45.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.133,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 45.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 46.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 46.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 46.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 47.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 47.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 47.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.131,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 47.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 48.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.132,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 48.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.133,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 48.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 49.1,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 49.4,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 49.7,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.22,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 50.0,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.126,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 50.3,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.125,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 50.6,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.238,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 50.9,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.124,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 51.2,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 51.5,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.124,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 51.8,
+   "truth": "absent",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.123,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 52.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 52.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 52.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.149,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 53.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.149,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 53.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 53.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.149,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 53.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.254,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 54.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 54.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 54.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.145,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 55.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.236,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 55.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 55.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.149,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 56.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.146,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 56.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.16,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 56.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.236,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 56.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.151,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 57.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.146,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 57.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.151,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 57.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.231,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 58.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 58.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.151,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 58.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.15,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 59.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.197,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 59.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.161,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 59.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.241,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 59.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.146,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 60.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.257,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 60.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.147,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 60.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.151,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 61.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.217,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 61.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.281,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 61.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.247,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 62.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.221,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 62.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 62.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.22,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 62.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.146,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 63.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 63.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.222,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 63.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.206,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 64.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.126,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 64.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.228,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 64.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.207,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 65.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.202,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 65.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.243,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 65.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.123,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 65.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.126,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 66.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.233,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 66.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.123,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 66.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.228,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 67.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.215,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 67.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.126,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 67.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.218,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 68.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 68.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.123,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 68.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.232,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 68.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.123,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 69.2,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.13,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 69.5,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.216,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 69.8,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.129,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 70.1,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.157,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 70.4,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.128,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 70.7,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.129,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 71.0,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.127,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 71.3,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.218,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 71.6,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.226,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  },
+  {
+   "vt": 71.9,
+   "truth": "present",
+   "status": "uncertain",
+   "method": "uncertain",
+   "score": 0.129,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": -1.0,
+    "background_ncc": -1.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "_note": "Pinned Hugging Face revisions + SHA-256 for the local TTS assets ECHO can use. Written from the files that were downloaded, reviewed and benchmarked (scripts/voice_bench.py). Fetch with scripts/fetch_tts.py.",
+ "hima_onnx": {
+  "repo": "Prahaladha/hima-tts-nano-hi-ONNX",
+  "revision": "fa2a3193e22a5535d84322bc9b17155fd2484517",
+  "folder": "models/tts/hima-onnx",
+  "license": "other (model card; codec code MIT)",
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 3828,
+    "sha256": "e5fadc7a4d9fc7fabc271c71503c131c8dab3f8f288206a990d00fb805ef78e5",
+    "required": true
+   },
+   {
+    "path": "config.yaml",
+    "bytes": 676,
+    "sha256": "83cdd9fa1df99bb4e9b673cf0a8466506aad0219143b9172e06ab8a2f8ef771b",
+    "required": true
+   },
+   {
+    "path": "hima_onnx/__init__.py",
+    "bytes": 12688,
+    "sha256": "2a991b3a08cc1a3c797891948c117a6395c4cc1079eca56ab1a98cfffa166ba7",
+    "required": true
+   },
+   {
+    "path": "onnx/base/frame_int8.onnx",
+    "bytes": 11622260,
+    "sha256": "9b19fba52332ef8f00c17345eba4a29f46f3b3d6ec1b05c42d113e9d26354324",
+    "required": false
+   },
+   {
+    "path": "onnx/base/step_int8.onnx",
+    "bytes": 48565039,
+    "sha256": "b4a1add1c769bfa7a51d9acae099d49e427d5fde395324f2f7e0a9ff3f046780",
+    "required": false
+   },
+   {
+    "path": "onnx/decoder_int8.onnx",
+    "bytes": 23482392,
+    "sha256": "ca22d2751cbff909a0d98783fcc5df3315351000a60219ef6bb221b7261596fb",
+    "required": true
+   },
+   {
+    "path": "onnx/voices/frame_int8.onnx",
+    "bytes": 11622260,
+    "sha256": "8b2e28d1890da79d9f765c9ccdb318dfc2acad0222139ca5d99eb95558ec5f31",
+    "required": true
+   },
+   {
+    "path": "onnx/voices/step_int8.onnx",
+    "bytes": 48565039,
+    "sha256": "0e1f5358b387f67eb88ed5a1cc49149208a77106a3a4902234dcac35cbe54c1e",
+    "required": true
+   },
+   {
+    "path": "prefix.safetensors",
+    "bytes": 18020039,
+    "sha256": "56f7718dda27845b9ba060374bde8c5470288097eb57e9770840e81687372afe",
+    "required": true
+   },
+   {
+    "path": "requirements.txt",
+    "bytes": 61,
+    "sha256": "0bec6f1c88d6e6aea91529f8f0f323bdb3ae7b7efbbb145fee1edba45f04a8d0",
+    "required": true
+   },
+   {
+    "path": "text/indic_languages.py",
+    "bytes": 121884,
+    "sha256": "02ca3cfa2274e8ce76e843b694387e88840ef7e246ffd44e0e83045cc230f90c",
+    "required": true
+   },
+   {
+    "path": "text/normalize.py",
+    "bytes": 111150,
+    "sha256": "dffd2ac0e74f0e0e541198fea0381d4af8f88f296ea8229a62677480ef1135cc",
+    "required": true
+   },
+   {
+    "path": "tokenizer.model",
+    "bytes": 585908,
+    "sha256": "439d35fcd1cb65b0db94f0ffe3270bd9fca1fdeff2d7a6fdb5fa4d45757bdbef",
+    "required": true
+   },
+   {
+    "path": "voices/voices.json",
+    "bytes": 345,
+    "sha256": "b2d2d8672e92b7ff35bb0e63ad497f602fe44769dd3169569299db44bce3ced0",
+    "required": true
+   },
+   {
+    "path": "voices/voices.safetensors",
+    "bytes": 52472,
+    "sha256": "2ad0763f53e5e811080255b92847f8b9c78abf927cd3af24a7b3b6c8a9a10903",
+    "required": true
+   }
+  ],
+  "total_bytes": 162766041,
+  "required_bytes": 102578742
+ },
+ "hima_mlx": {
+  "repo": "Prahaladha/hima-tts-nano-hi-mlx-8bit",
+  "revision": "31600856c3c2e2005947be51961b2334444d9457",
+  "folder": "models/tts/hima-mlx",
+  "license": "other (model card)",
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 2659,
+    "sha256": "6d7d4627a24e8d22bb7fc3334516488d21a747658b317db71f0b3727d24ce9f6",
+    "required": true
+   },
+   {
+    "path": "codec.safetensors",
+    "bytes": 80227596,
+    "sha256": "3f525a648a15a853adc3aa357ab164361c4a058ace68be9b342b8f81d94030ba",
+    "required": true
+   },
+   {
+    "path": "config.yaml",
+    "bytes": 676,
+    "sha256": "83cdd9fa1df99bb4e9b673cf0a8466506aad0219143b9172e06ab8a2f8ef771b",
+    "required": true
+   },
+   {
+    "path": "hima_mlx/__init__.py",
+    "bytes": 154,
+    "sha256": "12b5e9badd7185f58b4543fddd5df26364ba0b25d0d6a55c8ea9d860ec34ae54",
+    "required": true
+   },
+   {
+    "path": "hima_mlx/batch.py",
+    "bytes": 5390,
+    "sha256": "cddebb4e9ae89226e6ac112a5a7a52466fa0a65558aab1ff76887c97e27e6292",
+    "required": true
+   },
+   {
+    "path": "hima_mlx/codec.py",
+    "bytes": 10997,
+    "sha256": "b42ad385c6c8d4d11bb6505258356ed9505a05d379b370058c7dbf3700e9e08d",
+    "required": true
+   },
+   {
+    "path": "hima_mlx/model.py",
+    "bytes": 16461,
+    "sha256": "d893aae005b2b1b9bbf6461ec97f3df6052c2e3fb872493f796d3436576305eb",
+    "required": true
+   },
+   {
+    "path": "hima_mlx/tts.py",
+    "bytes": 15572,
+    "sha256": "8ce5ba3e692ba13299f0c8e07e8f124164c34b48a0e7199da63743a94f49ed94",
+    "required": true
+   },
+   {
+    "path": "mlx.json",
+    "bytes": 11,
+    "sha256": "46ac0beb9a6adbe8fe27006ada64f8de6f6b04fbdc8dff4a305ce4024c1ad535",
+    "required": true
+   },
+   {
+    "path": "requirements.txt",
+    "bytes": 41,
+    "sha256": "48fc845ffbcef31f57c1205b7a33f3a6cb82f2bc21ae576b465357970fc75c53",
+    "required": true
+   },
+   {
+    "path": "text/indic_languages.py",
+    "bytes": 121884,
+    "sha256": "02ca3cfa2274e8ce76e843b694387e88840ef7e246ffd44e0e83045cc230f90c",
+    "required": true
+   },
+   {
+    "path": "text/normalize.py",
+    "bytes": 111150,
+    "sha256": "dffd2ac0e74f0e0e541198fea0381d4af8f88f296ea8229a62677480ef1135cc",
+    "required": true
+   },
+   {
+    "path": "tokenizer.model",
+    "bytes": 585908,
+    "sha256": "439d35fcd1cb65b0db94f0ffe3270bd9fca1fdeff2d7a6fdb5fa4d45757bdbef",
+    "required": true
+   },
+   {
+    "path": "voices/model.safetensors",
+    "bytes": 84035337,
+    "sha256": "57a4622e212f33685e9628feada3545bee54981e19283b0eef7fddb6542b30b8",
+    "required": true
+   },
+   {
+    "path": "voices/voices.json",
+    "bytes": 345,
+    "sha256": "b2d2d8672e92b7ff35bb0e63ad497f602fe44769dd3169569299db44bce3ced0",
+    "required": true
+   },
+   {
+    "path": "voices/voices.safetensors",
+    "bytes": 52472,
+    "sha256": "2ad0763f53e5e811080255b92847f8b9c78abf927cd3af24a7b3b6c8a9a10903",
+    "required": true
+   }
+  ],
+  "total_bytes": 165186653,
+  "required_bytes": 165186653
+ },
+ "kokoro": {
+  "repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+  "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+  "folder": "models/tts/kokoro-onnx",
+  "license": "apache-2.0",
+  "files": [
+   {
+    "path": "README.md",
+    "bytes": 10627,
+    "sha256": "b8fd888b4782f4d4ae85e2f1587cafd727037f4f138f72429ef1bd5908c0e9d8",
+    "required": true
+   },
+   {
+    "path": "config.json",
+    "bytes": 44,
+    "sha256": "df34b4f930b23447cd4dc410fabfb42eb3f24e803e6c3f97d618fb359380a36f",
+    "required": true
+   },
+   {
+    "path": "onnx/model_quantized.onnx",
+    "bytes": 92361116,
+    "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    "required": true
+   },
+   {
+    "path": "tokenizer.json",
+    "bytes": 3497,
+    "sha256": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+    "required": true
+   },
+   {
+    "path": "voices/hf_alpha.bin",
+    "bytes": 522240,
+    "sha256": "040be6a4425411cc01fda5fd06693c76bfa78572632852bc8cda9c99232ffb56",
+    "required": true
+   },
+   {
+    "path": "voices/hf_beta.bin",
+    "bytes": 522240,
+    "sha256": "cd83ae0bb9b2e4e4fb92b4973bd8d1822ca0036d3c498bf4fc89aa8e33917cc7",
+    "required": true
+   },
+   {
+    "path": "voices/hm_omega.bin",
+    "bytes": 522240,
+    "sha256": "b02d9222d9ed00ce26b302173a862c2c93f96cc40b5c422b8d14910b9ff34137",
+    "required": true
+   },
+   {
+    "path": "voices/hm_psi.bin",
+    "bytes": 522240,
+    "sha256": "644daf88ba8aeb7bd08950bbdcd4453bb280864e49dc4df93fabc6be32e03f37",
+    "required": true
+   }
+  ],
+  "total_bytes": 94464244,
+  "required_bytes": 94464244
+ },
+ "indus": {
+  "repo": "sanjuoo7/indus-pocket-tts-hindi-onnx-inaya-weight8",
+  "revision": "c97aa3318cda8c1578cd4c38e96ac75d3c57094d",
+  "folder": "models/tts/indus-onnx",
+  "license": "cc-by-4.0",
+  "files": [
+   {
+    "path": "ATTRIBUTION.md",
+    "bytes": 1918,
+    "sha256": "ec12c1a2e8f0dd6bd1f7bf26fc33c50b248b4e037ca770d6958748e31179db81",
+    "required": true
+   },
+   {
+    "path": "INFERENCE.md",
+    "bytes": 5240,
+    "sha256": "d5d529f14223c79a301e4d4f7dcf01debb0d888967e0979f8b60f0015f5495b4",
+    "required": true
+   },
+   {
+    "path": "LICENSE.md",
+    "bytes": 1715,
+    "sha256": "5a896e1ac377f5a5e21de9baffca38b3f05f9446042d4d81500ad7f2d2c3e1f8",
+    "required": true
+   },
+   {
+    "path": "NOTICE.txt",
+    "bytes": 2872,
+    "sha256": "268c70c5c610ca458fb79dfd6577ce87d4121f347cafef0de4e306884fae1926",
+    "required": true
+   },
+   {
+    "path": "README.md",
+    "bytes": 7260,
+    "sha256": "2165bc450e4d19890936693bfa53b691bd8f7c1086712cc3e633d79722993162",
+    "required": true
+   },
+   {
+    "path": "SHA256SUMS",
+    "bytes": 1796,
+    "sha256": "a9dfb48807b00d3406f7febb053c6b4e94d8b99644464961a253141b94e7e0a6",
+    "required": true
+   },
+   {
+    "path": "bundle.json",
+    "bytes": 3877,
+    "sha256": "e09df09477acdd5f0916d8dd4427cd012d289ef893fd0adf0e015c57b22b4a3b",
+    "required": true
+   },
+   {
+    "path": "flow_main_weight_int8.onnx",
+    "bytes": 76298980,
+    "sha256": "18b1b194d444e53a354641111962e014ead0e02e59583968ae46d4b8df33dc62",
+    "required": true
+   },
+   {
+    "path": "flow_one_step.onnx",
+    "bytes": 39093640,
+    "sha256": "f876e00bea39e719d123be83b6c30c7c2623bee428c340797fdc220537cf8252",
+    "required": true
+   },
+   {
+    "path": "graph-contract.json",
+    "bytes": 15776,
+    "sha256": "1812c47b68b223de09f89f8f3cf31ef8cdedc4d36f812045f266d8000cbfc8c7",
+    "required": true
+   },
+   {
+    "path": "inaya.safetensors",
+    "bytes": 3442480,
+    "sha256": "85e5964df263fb6cf93de881d79dd9a9b05b6e8c2a8350723e7cfee27604530f",
+    "required": true
+   },
+   {
+    "path": "manifest.json",
+    "bytes": 5284,
+    "sha256": "4e8f192d8c085e3225b3369d30d12f1730ec6063799724d62808cce3d2c9d840",
+    "required": true
+   },
+   {
+    "path": "mimi_decoder.onnx",
+    "bytes": 41330795,
+    "sha256": "7bcdcc62fcb0a79feaf5dd8f07592964bbf46427cc027bc57e926e6282954326",
+    "required": true
+   },
+   {
+    "path": "text_conditioner.onnx",
+    "bytes": 16388300,
+    "sha256": "cbba932597d8729e5412f1acf2906e3202f278b7f086b984376df5c84a51469c",
+    "required": true
+   },
+   {
+    "path": "tokenizer.model",
+    "bytes": 316130,
+    "sha256": "021f2219302c000196c5ede00061fcb47ce5f45104e8bc713775c279de5b3357",
+    "required": true
+   }
+  ],
+  "total_bytes": 176916063,
+  "required_bytes": 176916063
+ }
+}

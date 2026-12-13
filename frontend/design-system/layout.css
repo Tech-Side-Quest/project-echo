@@ -1,0 +1,67 @@
+/* ==========================================================================
+   EDITORIAL INSTRUMENT · layout.css
+   Structural primitives: app frame, masthead, toolbar, split view, editorial
+   grid, stacks. Layouts are built from ruled divisions, not floating cards.
+   ========================================================================== */
+
+html, body { margin: 0; padding: 0; }
+
+/* Full-viewport application frame: masthead / toolbar / body. Never scrolls the page. */
+.ds-app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; }
+
+/* Masthead: publication-style header with ruled cells */
+.ds-masthead { display: flex; align-items: stretch; border-bottom: var(--border-heavy); background: var(--canvas); min-height: 56px; }
+.ds-masthead__brand { display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-2); border-right: var(--divider); }
+.ds-masthead__cells { margin: 0 0 0 auto; display: flex; align-items: stretch; }
+.ds-masthead__cell { display: grid; align-content: center; gap: 1px; padding: 0 var(--s-2); border-left: var(--divider); min-width: 0; }
+.ds-masthead__cell dt { font-family: var(--font-display); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+.ds-masthead__cell dd { margin: 0; font-family: var(--font-mono); font-weight: 700; font-size: var(--t-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Toolbar: single horizontal row of grouped controls separated by rules */
+.ds-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 0; border-bottom: var(--divider); background: var(--surface); min-height: 48px; }
+.ds-toolbar::-webkit-scrollbar { display: none; }
+.ds-toolbar__group { display: flex; align-items: center; gap: var(--s-1); padding: 0 10px; height: 46px; border-right: var(--border-hair); flex: none; }
+.ds-toolbar__group:last-child { border-right: 0; }
+.ds-toolbar__label { font-family: var(--font-display); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+.ds-toolbar__spacer { flex: 1 1 auto; }
+
+/* Split: dominant primary pane + fixed-ratio side panel */
+.ds-split { display: grid; grid-template-columns: minmax(0, var(--split-main, 74fr)) minmax(320px, var(--split-side, 26fr)); min-height: 0; }
+.ds-split > * { min-height: 0; min-width: 0; }
+
+/* Editorial side panel: sections stacked with black rules, no floating cards */
+.ds-sidepanel { display: flex; flex-direction: column; border-left: var(--border-heavy); background: var(--surface); min-height: 0; overflow: hidden; }
+.ds-sidepanel > section { display: flex; flex-direction: column; min-height: 0; border-bottom: var(--divider); }
+.ds-sidepanel > section:last-child { border-bottom: 0; }
+.ds-sidepanel__body { padding: 8px var(--s-2); min-height: 0; }
+
+/* Stacks and clusters */
+.ds-stack { display: flex; flex-direction: column; gap: var(--gap, var(--s-1)); }
+.ds-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 6px); }
+.ds-row { display: flex; align-items: center; gap: var(--gap, var(--s-1)); }
+.ds-grow { flex: 1 1 auto; min-width: 0; }
+
+/* Editorial grid with hairline rules between cells */
+.ds-ruled-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); border-top: var(--border-hair); border-left: var(--border-hair); }
+.ds-ruled-grid > * { border-right: var(--border-hair); border-bottom: var(--border-hair); padding: var(--s-1); min-width: 0; }
+
+/* Fixed-ratio stage for recording layouts, scaled to fit the window */
+.ds-stage-host { position: fixed; inset: 0; display: grid; place-items: center; background: var(--ink); overflow: hidden; z-index: var(--z-modal); }
+.ds-stage { position: relative; transform-origin: center center; background: var(--canvas); overflow: hidden; flex: none; }
+
+/* Drawer: slides over the side panel */
+.ds-drawer { position: absolute; inset: 0; z-index: var(--z-drawer); display: flex; flex-direction: column; background: var(--surface); border-left: var(--border-heavy); }
+.ds-drawer[hidden] { display: none; }
+
+/* Utilities */
+.u-hide { display: none !important; }
+.u-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.u-pad { padding: var(--s-2); }
+.u-pad-sm { padding: var(--s-1); }
+.u-mt { margin-top: var(--s-1); }
+.u-b { border: var(--border); }
+.u-bt { border-top: var(--divider); }
+.u-bb { border-bottom: var(--divider); }
+.u-bg-accent { background: var(--accent); }
+.u-bg-ink { background: var(--ink); color: var(--surface); }
+.u-bg-surface { background: var(--surface); }

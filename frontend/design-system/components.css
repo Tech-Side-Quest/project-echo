@@ -1,0 +1,238 @@
+/* ==========================================================================
+   EDITORIAL INSTRUMENT · components.css
+   Reusable, framework-free components. Class prefix: ds-
+   Rules: 2px ink borders, 0-4px radius, hard unblurred shadows used sparingly,
+   tabular numerals, uppercase labels. No gradients, no glow, no blur.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+::selection { background: var(--accent); color: var(--ink); }
+
+/* -- Button --------------------------------------------------------------- */
+.ds-btn {
+  --btn-bg: var(--surface);
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-1);
+  height: 32px; padding: 0 12px;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs);
+  text-transform: uppercase; letter-spacing: var(--track-caps); white-space: nowrap;
+  color: var(--ink); background: var(--btn-bg);
+  border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer; user-select: none;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast);
+}
+.ds-btn:hover { background: var(--muted-2); }
+.ds-btn:active, .ds-btn.is-pressed { transform: translate(2px, 2px); box-shadow: var(--shadow-none); }
+.ds-btn[disabled], .ds-btn.is-disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+.ds-btn--primary, .ds-btn.is-active { --btn-bg: var(--accent); }
+.ds-btn--primary:hover, .ds-btn.is-active:hover { background: #D9EE2E; }
+.ds-btn--ink { --btn-bg: var(--ink); color: var(--surface); }
+.ds-btn--ink:hover { background: #000; }
+.ds-btn--danger { --btn-bg: var(--error); }
+.ds-btn--danger:hover { background: #F56868; }
+.ds-btn--flat { box-shadow: none; }
+.ds-btn--flat:active { transform: none; }
+.ds-btn--ghost { border-color: transparent; box-shadow: none; background: transparent; }
+.ds-btn--ghost:hover { border-color: var(--ink); }
+.ds-btn--sm { height: 26px; padding: 0 8px; font-size: var(--t-micro); }
+.ds-btn--lg { height: 44px; padding: 0 20px; font-size: var(--t-sm); }
+.ds-btn--icon { width: 32px; padding: 0; }
+.ds-btn .ds-key { font-family: var(--font-mono); font-weight: 500; font-size: 10px; padding: 0 4px; border: var(--border-hair); border-radius: 2px; }
+
+/* -- Segmented selector ------------------------------------------------- */
+.ds-seg { display: inline-flex; border: var(--border); border-radius: var(--radius); background: var(--surface); }
+.ds-seg > button, .ds-seg > label {
+  appearance: none; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs);
+  text-transform: uppercase; letter-spacing: var(--track-caps); white-space: nowrap;
+}
+.ds-seg > * + * { border-left: var(--border) !important; }
+.ds-seg > button:hover { background: var(--muted-2); }
+.ds-seg > .is-active, .ds-seg > button[aria-pressed="true"] { background: var(--accent); }
+.ds-seg--ink > .is-active, .ds-seg--ink > button[aria-pressed="true"] { background: var(--ink); color: var(--accent); }
+
+/* -- Switch (native checkbox, restyled) --------------------------------- */
+.ds-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: var(--track-caps); }
+.ds-switch input { appearance: none; margin: 0; width: 30px; height: 16px; border: var(--border); border-radius: var(--radius);
+  background: var(--surface); position: relative; cursor: pointer; flex: none; }
+.ds-switch input::after { content: ""; position: absolute; top: 1px; left: 1px; width: 10px; height: 10px; background: var(--ink);
+  transition: transform var(--t-fast) var(--ease); }
+.ds-switch input:checked { background: var(--accent); }
+.ds-switch input:checked::after { transform: translateX(14px); }
+
+/* Checkbox chip: compact toggle that looks like a tag */
+.ds-check { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; gap: 6px; cursor: pointer; user-select: none;
+  border: var(--border); border-radius: var(--radius); background: var(--surface);
+  font-family: var(--font-mono); font-weight: 700; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: 0.04em; }
+.ds-check input { appearance: none; width: 10px; height: 10px; margin: 0; border: var(--border-hair); background: var(--surface); }
+.ds-check input:checked { background: var(--ink); }
+.ds-check:has(input:checked) { background: var(--accent); }
+
+/* -- Slider ---------------------------------------------------------------- */
+.ds-slider { display: inline-flex; align-items: center; gap: 8px; }
+.ds-slider input[type="range"] { appearance: none; -webkit-appearance: none; background: transparent; width: 120px; height: 18px; margin: 0; cursor: pointer; }
+.ds-slider input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--surface); border: var(--border); border-radius: 0; }
+.ds-slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 18px; margin-top: -8px; background: var(--accent); border: var(--border); border-radius: 0; }
+.ds-slider input[type="range"]::-moz-range-track { height: 4px; background: var(--surface); border: var(--border); }
+.ds-slider input[type="range"]::-moz-range-thumb { width: 10px; height: 16px; background: var(--accent); border: var(--border); border-radius: 0; }
+.ds-slider output { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-xs); font-variant-numeric: tabular-nums; min-width: 4ch; }
+
+/* -- Inputs & selects --------------------------------------------------- */
+.ds-input, .ds-select, .ds-textarea {
+  height: 32px; padding: 0 10px; font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink);
+  background: var(--surface); border: var(--border); border-radius: var(--radius); min-width: 0;
+}
+.ds-input--sm, .ds-select--sm { height: 26px; font-size: var(--t-xs); padding: 0 6px; }
+.ds-select { appearance: none; padding-right: 26px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+.ds-textarea { height: auto; min-height: 96px; padding: 8px 10px; line-height: 1.45; resize: vertical; }
+.ds-input:focus, .ds-select:focus, .ds-textarea:focus { outline: none; box-shadow: var(--shadow-sm); }
+.ds-field { display: grid; gap: 4px; }
+.ds-field > .ds-field__label { font-family: var(--font-display); font-weight: 700; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: var(--track-caps); }
+.ds-field > .ds-field__hint { font-family: var(--font-mono); font-size: var(--t-micro); color: var(--ink-3); }
+
+/* -- Section header: "01 / PERFORMANCE" -------------------------------- */
+.ds-section-head { display: flex; align-items: center; gap: var(--s-1); min-height: 28px; padding: 0 12px; flex: none; border-bottom: var(--divider); background: var(--surface); }
+.ds-section-head__index { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-xs); }
+.ds-section-head__title { white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: var(--track-caps); }
+.ds-section-head__meta { margin-left: auto; display: flex; align-items: center; gap: var(--s-1); font-family: var(--font-mono); font-size: var(--t-micro); text-transform: uppercase; color: var(--ink-2); }
+.ds-section-head--ink { background: var(--ink); color: var(--surface); }
+.ds-section-head--ink .ds-section-head__meta { color: var(--muted); }
+
+/* -- Metric card ----------------------------------------------------------- */
+.ds-metric { margin: 0; border: var(--border); border-radius: var(--radius); background: var(--surface); padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.ds-metric__label { font-family: var(--font-display); font-weight: 700; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+.ds-metric__value { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-xl); line-height: 1; font-variant-numeric: tabular-nums slashed-zero; letter-spacing: var(--track-tight); white-space: nowrap; }
+.ds-metric__value small { font-family: var(--font-display); font-size: 0.42em; letter-spacing: var(--track-caps); text-transform: uppercase; margin-left: 2px; }
+.ds-metric__foot { font-family: var(--font-mono); font-size: var(--t-micro); color: var(--ink-3); text-transform: uppercase; }
+.ds-metric--hero { background: var(--accent); box-shadow: var(--shadow); }
+.ds-metric--hero .ds-metric__value { font-size: var(--t-4xl); }
+.ds-metric--ink { background: var(--ink); color: var(--surface); }
+.ds-metric--ink .ds-metric__label, .ds-metric--ink .ds-metric__foot { color: var(--muted); }
+.ds-metric--flat { border: 0; background: transparent; padding: 0; }
+
+/* Key/value readout row grid (instrument panels) */
+.ds-readout { margin: 0; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.ds-readout > div { padding: 6px 10px; border-right: var(--border-hair); border-bottom: var(--border-hair); min-width: 0; }
+.ds-readout > div:nth-child(var(--cols, 3)n) { border-right: 0; }
+.ds-readout dt { font-family: var(--font-display); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+.ds-readout dd { margin: 0; font-family: var(--font-mono); font-weight: 700; font-size: var(--t-md); font-variant-numeric: tabular-nums slashed-zero; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-readout dd small { font-family: var(--font-display); font-size: 10px; text-transform: uppercase; margin-left: 2px; color: var(--ink-2); }
+
+/* -- Data table (scientific observation table) ------------------------- */
+.ds-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+.ds-table th { position: sticky; top: 0; z-index: 1; background: var(--surface); text-align: left; padding: 5px 8px;
+  font-family: var(--font-display); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: var(--track-caps);
+  border-bottom: var(--divider); white-space: nowrap; }
+.ds-table td { padding: 5px 8px; border-bottom: var(--border-hair); vertical-align: top; }
+.ds-table tr:last-child td { border-bottom: 0; }
+.ds-table td.num, .ds-table th.num { text-align: right; }
+.ds-table tbody tr:hover { background: var(--muted-2); }
+.ds-table tbody tr.is-selected { background: var(--accent); }
+.ds-table--zebra tbody tr:nth-child(even) { background: #FAF8F1; }
+
+/* -- Tags / technical annotation labels -------------------------------- */
+.ds-tag { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px; max-width: 100%;
+  border: var(--border-hair); border-radius: var(--radius-0); background: var(--surface);
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--t-micro); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-tag b { font-weight: 700; text-transform: uppercase; }
+.ds-tag--key { padding: 0; gap: 0; border: var(--border); height: 22px; }
+.ds-tag--key > span { padding: 0 6px; height: 100%; display: inline-flex; align-items: center; }
+.ds-tag--key > span:first-child { background: var(--ink); color: var(--surface); font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.04em; }
+.ds-tag--accent { background: var(--accent); }
+.ds-tag--ink { background: var(--ink); color: var(--accent); border-color: var(--ink); }
+.ds-annot { /* small bold mono tag used on images, charts and diagrams */
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 6px;
+  border: var(--border); background: var(--accent); color: var(--ink);
+  font-family: var(--font-mono); font-weight: 700; font-size: var(--t-micro); text-transform: uppercase; white-space: nowrap; }
+.ds-swatch { width: 12px; height: 12px; border: var(--border-hair); flex: none; display: inline-block; }
+
+/* -- Status indicator ---------------------------------------------------- */
+.ds-status { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border: var(--border); background: var(--surface);
+  font-family: var(--font-mono); font-weight: 700; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.ds-status::before { content: ""; width: 8px; height: 8px; background: var(--muted); border: var(--border-hair); flex: none; }
+.ds-status--ok { background: var(--positive); }
+.ds-status--ok::before { background: var(--ink); }
+.ds-status--warn { background: var(--warning); }
+.ds-status--warn::before { background: var(--ink); }
+.ds-status--error { background: var(--error); }
+.ds-status--error::before { background: var(--ink); }
+.ds-status--info { background: var(--info); }
+.ds-status--live::before { background: var(--error); animation: ds-blink 1s steps(2, start) infinite; }
+@keyframes ds-blink { to { visibility: hidden; } }
+
+/* -- Tabs ------------------------------------------------------------------ */
+.ds-tabs { display: flex; border-bottom: var(--divider); }
+.ds-tabs > button { appearance: none; border: 0; background: transparent; cursor: pointer; padding: 8px 12px; margin-bottom: -2px;
+  border-bottom: var(--bw) solid transparent; font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink-2); }
+.ds-tabs > button:hover { color: var(--ink); }
+.ds-tabs > button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); background: var(--accent); }
+
+/* -- Tooltip (CSS only: data-tip attribute) ---------------------------- */
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); z-index: var(--z-tooltip);
+  max-width: 280px; width: max-content; padding: 6px 8px; white-space: normal; text-align: left; text-transform: none; letter-spacing: 0;
+  background: var(--ink); color: var(--surface); border: var(--border); box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono); font-weight: 500; font-size: var(--t-micro); line-height: 1.4; pointer-events: none; }
+[data-tip-pos="left"]:hover::after { left: auto; right: 0; transform: none; }
+
+/* -- Empty / error / loading states ----------------------------------- */
+.ds-empty, .ds-error, .ds-loading { display: grid; gap: 6px; align-content: center; justify-items: start; padding: var(--s-2);
+  border: var(--bw) dashed var(--ink); background: transparent; font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-2); }
+.ds-empty__title, .ds-error__title, .ds-loading__title { font-family: var(--font-display); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: var(--track-caps); color: var(--ink); }
+.ds-error { border-style: solid; background: #FFE9E6; box-shadow: inset 6px 0 0 var(--error); }
+.ds-loading__bar { width: 100%; max-width: 220px; height: 10px; border: var(--border); background: var(--surface); position: relative; overflow: hidden; }
+.ds-loading__bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--ink); animation: ds-step 1.2s steps(5) infinite; }
+@keyframes ds-step { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.ds-inline-empty { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-3); padding: 8px 0; }
+
+/* -- Code block / JSON inspector -------------------------------------- */
+.ds-code { margin: 0; padding: 10px 12px; overflow: auto; background: var(--ink); color: #EDEBE3; border: var(--border); border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: var(--t-xs); line-height: 1.5; tab-size: 2; white-space: pre; }
+.ds-code .j-key { color: var(--secondary); }
+.ds-code .j-str { color: var(--positive); }
+.ds-code .j-num { color: var(--accent); }
+.ds-code .j-bool { color: var(--warning); }
+.ds-code .j-null { color: var(--error); }
+.ds-code .j-punc { color: #8C8A83; }
+.ds-code--light { background: var(--surface); color: var(--ink); }
+.ds-code--light .j-key { color: #4B45C9; } .ds-code--light .j-str { color: #17733A; } .ds-code--light .j-num { color: #8A5A00; }
+
+/* -- Chart frame (sparkline / bar strip) ------------------------------- */
+.ds-chart { position: relative; border: var(--border); background: var(--surface); }
+.ds-chart canvas { display: block; width: 100%; height: 100%; }
+.ds-chart__legend { position: absolute; top: 4px; left: 6px; display: flex; gap: 8px; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--ink-2); pointer-events: none; }
+
+/* -- Panel & card ------------------------------------------------------- */
+.ds-panel { background: var(--surface); border: var(--border); border-radius: var(--radius); }
+.ds-card { background: var(--surface); border: var(--border); border-radius: var(--radius); padding: var(--s-2); }
+.ds-card--raised { box-shadow: var(--shadow); }
+
+/* -- Keyboard hint, divider, toast ------------------------------------- */
+.ds-kbd { font-family: var(--font-mono); font-weight: 700; font-size: 10px; padding: 1px 5px; border: var(--border-hair); border-bottom-width: 2px; background: var(--surface); }
+.ds-rule { border: 0; border-top: var(--divider); margin: 0; }
+.ds-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: var(--z-toast);
+  padding: 8px 14px; background: var(--ink); color: var(--surface); border: var(--border); box-shadow: var(--shadow);
+  font-family: var(--font-mono); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; }
+.ds-toast[hidden] { display: none; }
+
+/* -- Progress / probability bar --------------------------------------- */
+.ds-bar { height: 8px; border: var(--border-hair); background: var(--surface); position: relative; }
+.ds-bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+.ds-bar--accent > span { background: var(--accent); border-right: var(--border-hair); }
+
+/* -- Scrollbars (thin, ink) ------------------------------------------- */
+.ds-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+.ds-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.ds-scroll::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--surface); }
+.ds-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

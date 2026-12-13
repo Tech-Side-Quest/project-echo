@@ -1,0 +1,32 @@
+[project]
+name = "project-echo"
+version = "0.1.0"
+description = "PROJECT ECHO — Tech Side Quest Experiment 003: a local, event-driven multimodal desk agent."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+# Exact pins live in requirements.lock.txt (verified on macOS arm64, Python 3.13).
+dependencies = [
+  "cactus-compute==4.3.1",
+  "fastapi",
+  "uvicorn[standard]",
+  "numpy",
+  "pillow",
+  "psutil",
+  "opencv-python-headless",
+  "sounddevice",
+  "soxr",
+  "discord.py",
+  "python-multipart",
+  "onnxruntime",        # local neural TTS (Hima / Kokoro / Indus ONNX)
+  "sentencepiece",
+  "safetensors",
+  "mlx==0.32.5; sys_platform == 'darwin' and platform_machine == 'arm64'",   # the alert voice: Hima TTS MLX (Apple GPU)
+]
+
+[project.optional-dependencies]
+hinglish = ["faster-whisper"]
+test = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

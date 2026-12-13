@@ -1,0 +1,881 @@
+{
+ "video": "synthetic_desk.mp4",
+ "kind": "SYNTHETIC",
+ "object_source": "procedural",
+ "background_source": "procedural",
+ "settings": {
+  "idle_s": 2.0,
+  "burst_s": 1.0,
+  "background_reference": true,
+  "backends": "all",
+  "state": {
+   "present_confirm_hits": 3,
+   "missing_candidate_misses": 3,
+   "confirm_missing_misses": 6,
+   "confirm_missing_s": 8.0,
+   "reappear_confirm_hits": 3,
+   "move_threshold": 0.08,
+   "move_confirm_hits": 2,
+   "occlusion_timeout_s": 120.0,
+   "camera_gap_s": 3.0
+  }
+ },
+ "observations": 52,
+ "mirage_ms_avg": 400.0,
+ "per_observation": {
+  "scored": 47,
+  "agree": 46,
+  "accuracy": 0.979,
+  "found_while_absent": 0,
+  "absent_while_present": 1,
+  "occluded_obs": 5,
+  "occluded_not_called_absent_or_found": 5
+ },
+ "expectations": [
+  {
+   "expected": "CONFIRMED_MISSING",
+   "truth_change_at": 34.0,
+   "detected_at": 42.0,
+   "latency_s": 8.0,
+   "ok": true
+  },
+  {
+   "expected": "REAPPEARED",
+   "truth_change_at": 52.0,
+   "detected_at": 55.0,
+   "latency_s": 3.0,
+   "ok": true
+  },
+  {
+   "expected": "MOVED",
+   "truth_change_at": 62.0,
+   "detected_at": 65.0,
+   "latency_s": 3.0,
+   "ok": true
+  }
+ ],
+ "false_confirmed_missing": [],
+ "alerts_enqueued": [
+  {
+   "title": "Wallet wapas dikh raha hai. Case closed.",
+   "status": "pending",
+   "episode": "0c35c71e-1797086608110"
+  },
+  {
+   "title": "BHAI, WALLET GAYAB HAI. \ud83d\udc80",
+   "status": "pending",
+   "episode": "0c35c71e-1797086608110"
+  }
+ ],
+ "transitions": [
+  {
+   "vt": 14.0,
+   "from": "ENROLLED",
+   "to": "PRESENT",
+   "reason": "3 consecutive matching observations; position established"
+  },
+  {
+   "vt": 21.0,
+   "from": "PRESENT",
+   "to": "OCCLUSION_POSSIBLE",
+   "reason": "something is covering the last confirmed location (the last location shows neither the object (NCC 0.52) nor the empty desk (NCC 0.02): covered, partly covered or replaced); not counted as a disappearance"
+  },
+  {
+   "vt": 27.0,
+   "from": "OCCLUSION_POSSIBLE",
+   "to": "PRESENT",
+   "reason": "visible again after a possible occlusion"
+  },
+  {
+   "vt": 36.0,
+   "from": "PRESENT",
+   "to": "MISSING_CANDIDATE",
+   "reason": "3 consecutive valid observations without a match at the last confirmed location (the empty desk is visible where it was (background NCC 0.82))"
+  },
+  {
+   "vt": 42.0,
+   "from": "MISSING_CANDIDATE",
+   "to": "CONFIRMED_MISSING",
+   "reason": "not visible for 8.0 s across 9 valid observations; the object is no longer visible to the camera"
+  },
+  {
+   "vt": 55.0,
+   "from": "CONFIRMED_MISSING",
+   "to": "REAPPEARED",
+   "reason": "3 consecutive matching observations after a confirmed absence"
+  },
+  {
+   "vt": 55.0,
+   "from": "REAPPEARED",
+   "to": "PRESENT",
+   "reason": "position re-established after reappearance"
+  },
+  {
+   "vt": 65.0,
+   "from": "PRESENT",
+   "to": "MOVED",
+   "reason": "matched 2 times away from its confirmed location (by 0.63 of the frame width)"
+  },
+  {
+   "vt": 65.0,
+   "from": "MOVED",
+   "to": "PRESENT",
+   "reason": "new location confirmed"
+  }
+ ],
+ "rows": [
+  {
+   "vt": 12.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.997,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.997
+   }
+  },
+  {
+   "vt": 13.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "ENROLLED",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.775,
+    "orb_inliers": 49.0,
+    "orb": 1.0,
+    "size": 0.899,
+    "label": 0.0,
+    "continuity": 0.948
+   }
+  },
+  {
+   "vt": 14.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.759,
+    "orb_inliers": 44.0,
+    "orb": 1.0,
+    "size": 0.899,
+    "label": 1.0,
+    "continuity": 0.948
+   }
+  },
+  {
+   "vt": 15.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.844,
+    "orb_inliers": 226.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 1.0,
+    "continuity": 1.0
+   }
+  },
+  {
+   "vt": 16.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.843,
+    "orb_inliers": 180.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 0.0,
+    "continuity": 1.0
+   }
+  },
+  {
+   "vt": 17.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.842,
+    "orb_inliers": 160.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 1.0,
+    "continuity": 1.0
+   }
+  },
+  {
+   "vt": 18.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.841,
+    "orb_inliers": 140.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 1.0,
+    "continuity": 1.0
+   }
+  },
+  {
+   "vt": 19.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.842,
+    "orb_inliers": 149.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 1.0,
+    "continuity": 1.0
+   }
+  },
+  {
+   "vt": 21.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.099,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "heavy_motion",
+   "cues": {
+    "background_ncc": 0.02,
+    "anchor_ncc": 0.515
+   }
+  },
+  {
+   "vt": 22.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.097,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.014,
+    "anchor_ncc": 0.514
+   }
+  },
+  {
+   "vt": 23.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.095,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.016,
+    "anchor_ncc": 0.518
+   }
+  },
+  {
+   "vt": 24.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.093,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.017,
+    "anchor_ncc": 0.52
+   }
+  },
+  {
+   "vt": 25.0,
+   "truth": "occluded",
+   "status": "occluded",
+   "method": "patch-changed",
+   "score": 0.098,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.012,
+    "anchor_ncc": 0.513
+   }
+  },
+  {
+   "vt": 26.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.997,
+   "state": "OCCLUSION_POSSIBLE",
+   "quality": "heavy_motion",
+   "cues": {
+    "anchor_ncc": 0.997
+   }
+  },
+  {
+   "vt": 27.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.783,
+    "orb_inliers": 93.0,
+    "orb": 1.0,
+    "size": 0.939,
+    "label": 1.0,
+    "continuity": 0.995
+   }
+  },
+  {
+   "vt": 28.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 29.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.775,
+    "orb_inliers": 99.0,
+    "orb": 1.0,
+    "size": 0.939,
+    "label": 0.0,
+    "continuity": 0.998
+   }
+  },
+  {
+   "vt": 30.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.78,
+    "orb_inliers": 131.0,
+    "orb": 1.0,
+    "size": 0.949,
+    "label": 1.0,
+    "continuity": 0.995
+   }
+  },
+  {
+   "vt": 31.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 32.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 34.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.098,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.823,
+    "anchor_ncc": 0.029
+   }
+  },
+  {
+   "vt": 35.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.098,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.821,
+    "anchor_ncc": 0.018
+   }
+  },
+  {
+   "vt": 36.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.191,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.822,
+    "anchor_ncc": 0.022
+   }
+  },
+  {
+   "vt": 37.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.181,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.818,
+    "anchor_ncc": 0.021
+   }
+  },
+  {
+   "vt": 38.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.101,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.821,
+    "anchor_ncc": 0.021
+   }
+  },
+  {
+   "vt": 39.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.101,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.813,
+    "anchor_ncc": 0.016
+   }
+  },
+  {
+   "vt": 40.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.1,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.82,
+    "anchor_ncc": 0.015
+   }
+  },
+  {
+   "vt": 41.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.101,
+   "state": "MISSING_CANDIDATE",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.819,
+    "anchor_ncc": 0.021
+   }
+  },
+  {
+   "vt": 42.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.107,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.822,
+    "anchor_ncc": 0.018
+   }
+  },
+  {
+   "vt": 43.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.101,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.824,
+    "anchor_ncc": 0.022
+   }
+  },
+  {
+   "vt": 44.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.101,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.833,
+    "anchor_ncc": 0.016
+   }
+  },
+  {
+   "vt": 45.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.1,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.831,
+    "anchor_ncc": 0.019
+   }
+  },
+  {
+   "vt": 46.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.178,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.836,
+    "anchor_ncc": 0.026
+   }
+  },
+  {
+   "vt": 47.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.097,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.828,
+    "anchor_ncc": 0.023
+   }
+  },
+  {
+   "vt": 49.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.098,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.827,
+    "anchor_ncc": 0.021
+   }
+  },
+  {
+   "vt": 51.0,
+   "truth": "absent",
+   "status": "absent",
+   "method": "background",
+   "score": 0.098,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.83,
+    "anchor_ncc": 0.01
+   }
+  },
+  {
+   "vt": 53.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.884,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.801,
+    "orb_inliers": 38.0,
+    "orb": 1.0,
+    "size": 0.933,
+    "label": 0.0,
+    "continuity": 0.026
+   }
+  },
+  {
+   "vt": 54.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.885,
+   "state": "CONFIRMED_MISSING",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.802,
+    "orb_inliers": 47.0,
+    "orb": 1.0,
+    "size": 0.933,
+    "label": 0.0,
+    "continuity": 0.026
+   }
+  },
+  {
+   "vt": 55.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.882,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.792,
+    "orb_inliers": 41.0,
+    "orb": 1.0,
+    "size": 0.951,
+    "label": 0.0,
+    "continuity": 0.026
+   }
+  },
+  {
+   "vt": 56.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.887,
+    "orb_inliers": 29.0,
+    "orb": 0.967,
+    "size": 0.281,
+    "label": 1.0,
+    "continuity": 0.744
+   }
+  },
+  {
+   "vt": 57.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.84,
+    "orb_inliers": 80.0,
+    "orb": 1.0,
+    "size": 0.991,
+    "label": 0.0,
+    "continuity": 0.943
+   }
+  },
+  {
+   "vt": 58.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.845,
+    "orb_inliers": 69.0,
+    "orb": 1.0,
+    "size": 0.982,
+    "label": 0.0,
+    "continuity": 0.954
+   }
+  },
+  {
+   "vt": 59.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.869,
+    "orb_inliers": 74.0,
+    "orb": 1.0,
+    "size": 0.971,
+    "label": 1.0,
+    "continuity": 0.967
+   }
+  },
+  {
+   "vt": 61.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.867,
+    "orb_inliers": 78.0,
+    "orb": 1.0,
+    "size": 0.991,
+    "label": 1.0,
+    "continuity": 0.969
+   }
+  },
+  {
+   "vt": 63.0,
+   "truth": "present",
+   "status": "absent",
+   "method": "background",
+   "score": 0.117,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "background_ncc": 0.826,
+    "anchor_ncc": 0.036
+   }
+  },
+  {
+   "vt": 64.0,
+   "truth": "present",
+   "status": "found",
+   "method": "orb-relocalize",
+   "score": 0.76,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "reloc_inliers": 19.0,
+    "anchor_ncc": 0.033
+   }
+  },
+  {
+   "vt": 65.0,
+   "truth": "present",
+   "status": "found",
+   "method": "orb-relocalize",
+   "score": 0.68,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "reloc_inliers": 17.0,
+    "anchor_ncc": 0.033
+   }
+  },
+  {
+   "vt": 66.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 0.995,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.764,
+    "orb_inliers": 44.0,
+    "orb": 1.0,
+    "size": 0.889,
+    "label": 0.0,
+    "continuity": 0.942
+   }
+  },
+  {
+   "vt": 67.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 68.0,
+   "truth": "present",
+   "status": "found",
+   "method": "anchor-template",
+   "score": 0.999,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "anchor_ncc": 0.999
+   }
+  },
+  {
+   "vt": 69.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.777,
+    "orb_inliers": 51.0,
+    "orb": 1.0,
+    "size": 0.881,
+    "label": 0.0,
+    "continuity": 0.965
+   }
+  },
+  {
+   "vt": 71.0,
+   "truth": "present",
+   "status": "found",
+   "method": "fusion",
+   "score": 1.0,
+   "state": "PRESENT",
+   "quality": "ok",
+   "cues": {
+    "histogram": 0.774,
+    "orb_inliers": 35.0,
+    "orb": 1.0,
+    "size": 0.881,
+    "label": 0.0,
+    "continuity": 0.971
+   }
+  }
+ ]
+}

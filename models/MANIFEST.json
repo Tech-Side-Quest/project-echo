@@ -1,0 +1,36 @@
+{
+  "written_at": "2026-12-12T19:45:36+0530",
+  "cactus_compute": "4.3.1",
+  "files": [
+    {
+      "file": "mirage.cact",
+      "repo": "Cactus-Compute/mirage",
+      "revision": "76c1e9e53381aca8fc3843c636216c96ff220122",
+      "sha256": "4249a0f7515272ff76b9414bec17d7e7daf84b15b66c7fb4f17fce1e66f9f237",
+      "bytes": 21611043
+    },
+    {
+      "file": "whistle.cact",
+      "repo": "Cactus-Compute/whistle",
+      "revision": "88cb00eeb8928ddbcd410b491584f938ba030b07",
+      "sha256": "b6e02f048568ac5d01a2042556c658061e699acbc0aa2a1439f52f3d461dffeb",
+      "bytes": 16919407
+    },
+    {
+      "file": "needle3.cact",
+      "repo": "Cactus-Compute/needle3",
+      "revision": "d6c7d6a2e9655505e0f8e23339356dd1705900eb",
+      "sha256": "c9d915eca282ed42d1a09b143b592adb4cc6744ffe2d294adf5cfc5548170c38",
+      "bytes": 35335380
+    },
+    {
+      "file": "engine/libcactus.dylib",
+      "repo": "Cactus-Compute/cactus",
+      "revision": "7a7cdaecce37d83bea9060a1b8be81daba02c00c",
+      "version": "4.2.2",
+      "sha256": "fdd7b4580bb740ea15fd5407ccfd12e334bbe40d7ed19aef162afb71fadebcd5",
+      "bytes": 1585120
+    }
+  ],
+  "note": "engine sha256 is recorded at install time (the official downloader verifies the wheel it came from)"
+}
