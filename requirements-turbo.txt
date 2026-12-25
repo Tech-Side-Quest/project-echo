@@ -1,0 +1,19 @@
+# Optional (EP.006): Whisper large-v3-turbo on the Apple GPU (MLX), selectable by PHANTOM Fusion Studio.
+# Not needed for anything else. Install into ECHO's venv without dependencies (mlx-whisper would otherwise pull in
+# PyTorch, which ECHO does not use):
+#
+#   .venv/bin/pip install --no-deps -r requirements-turbo.txt
+#
+# Then download the weights once (1.6 GB; ECHO never downloads at run time):
+#
+#   HF_HUB_OFFLINE=0 .venv/bin/python -c "from huggingface_hub import snapshot_download; print(snapshot_download('mlx-community/whisper-large-v3-turbo'))"
+#
+# Tested with weights revision a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb. Exactly these seven packages were added to the
+# tested environment.
+mlx-whisper==0.4.3
+numba==0.68.1
+llvmlite==0.50.0
+scipy==1.18.1
+tiktoken==0.14.0
+more-itertools==11.2.1
+regex==2026.12.23
