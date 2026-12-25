@@ -11,7 +11,8 @@ All AI runs on the laptop. The only thing that needs the internet is Discord, an
 | Mirage | Vision | 21.6 MB |
 | Whistle | Speech-to-text | 16.9 MB |
 | Needle 3 | Tool calling | 35.3 MB |
-| Whisper small (faster-whisper, int8) | Optional Hinglish fallback | — |
+| Whisper small (faster-whisper, int8) | Optional Hinglish fallback; default recogniser for PHANTOM Fusion | 483.5 MB |
+| Whisper large-v3-turbo (MLX fp16) | Optional, only when PHANTOM Fusion selects it ([requirements-turbo.txt](requirements-turbo.txt)) | 1,614 MB |
 
 ECHO doesn't use any cloud AI API.
 
@@ -26,7 +27,7 @@ You need:
 - a Mac with Apple Silicon (built and tested on a MacBook Air M4 with 16 GB, macOS 27);
 - Python 3.12 or later;
 - ffmpeg;
-- about 1 GB of disk: the venv is about 360 MB, the Cactus models about 72 MB and Whisper small about 485 MB.
+- about 1.5 GB of disk: the venv measured 874 MB on the test machine (including the optional turbo packages), the Cactus models about 75 MB, Whisper small about 485 MB and the voices 90–170 MB each.
 
 No administrator rights are needed.
 
@@ -72,6 +73,19 @@ The **Present** button opens a presentation stage in 16:9 or 9:16 (with the Reel
 | Rules and local or voice alerts | ✓ | Rules persist in SQLite; each episode fires once |
 | Automation (Obsidian, timer, reminder, pause Music) | ✓ | Four allowlisted actions only |
 | **Discord alerts and remote commands** | ✗ **needs internet** | Optional. While offline, alerts wait in the outbox and are retried. Webhook delivery has been checked against a real Discord channel; **bot mode is not yet tested against a real server** (its tests use a mock transport). See [Discord notifications](#discord-notifications-optional). |
+
+## PHANTOM bridge (EP.006, optional)
+
+ECHO can also take voice commands from [PROJECT PHANTOM](https://github.com/Tech-Side-Quest/phantom)'s Fusion
+Studio. PHANTOM extracts the voice of the one person selected in its camera view (by a click, a pointing
+gesture or a raised palm) and sends ECHO only that person's finished utterances, tagged with a selection epoch.
+ECHO acts only on utterances from the current selection, checks this again after transcription, needs its name
+("Echo, …") at the start of hands-free speech, and asks again instead of guessing when it hears both start and
+stop. Selection is attention routing, not authentication.
+
+Run ECHO as usual (`./start.sh`), then start PHANTOM and open its Fusion Studio. Contract, endpoints, tests,
+speech backends and limits: [docs/PHANTOM_BRIDGE.md](docs/PHANTOM_BRIDGE.md). For automated tests use the
+headless harness (`scripts/phantom_harness.py`): temporary data, no camera, microphone or Discord.
 
 ## Discord notifications (optional)
 
@@ -155,13 +169,14 @@ models/                weights (git-ignored) + MANIFEST.json
 ## Tests
 
 ```bash
-ECHO_FAST=1 .venv/bin/pytest -q                                  # 145 tests + 1 skipped (real Mirage), ~45 s; no real Discord requests (mocked)
+ECHO_FAST=1 .venv/bin/pytest -q                                  # 176 tests + 1 skipped (real Mirage), ~80 s; no real Discord requests (mocked)
 .venv/bin/pytest tests/test_integration_real_mirage.py -q         # real Mirage on a SYNTHETIC video, ~90 s
 ```
 
 ## Known issues
 
 - **Hinglish voice** worked for 6 of 9 test phrases (synthetic voice). Typed Hinglish is reliable. For the demo, rehearse the Hinglish voice line with your own voice, or send it as text over Discord.
+- **Whistle can hear "stop" as "start"** (push-to-talk and the optional `whistle` recogniser for PHANTOM): in a synthetic routing test it turned "Echo, stop monitoring SpongeBob" into "start monitoring", and ECHO created the rule. Check the trace's transcript; PHANTOM uses Whisper small by default. Details: [docs/PHANTOM_BRIDGE.md](docs/PHANTOM_BRIDGE.md#limits).
 - **No real-world accuracy figure yet.** Vision is validated on synthetic videos and in live demos; see `docs/EVALUATION_REPORT.md` §7 for the protocol.
 - At start-up, the log may print `objc: Class AVFFrameReceiver is implemented in both …`. Two bundled copies of `libavdevice` (from OpenCV and PyAV) are loaded. ECHO captures through the ffmpeg command-line tool, so this is harmless.
 - The MacBook camera is opened at 30 fps and ffmpeg reduces it to 15, because AVFoundation rejects some of the rates the device lists.
