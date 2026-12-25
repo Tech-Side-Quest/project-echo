@@ -1,0 +1,56 @@
+name: CI
+
+# Unit tests on a hosted Apple Silicon runner (ECHO's only documented platform: macOS on Apple Silicon).
+# No model weights are downloaded: HF_HUB_OFFLINE stops any accidental fetch, the unit tests use fakes for Mirage,
+# Needle and the recognisers, and the real-Mirage integration test is skipped (ECHO_FAST=1). Discord is never
+# configured, so no test can reach a real server. A pass here says nothing about model accuracy or live latency.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  ECHO_FAST: "1"
+  HF_HUB_OFFLINE: "1"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # superseded PR pushes are cancelled; runs on main are never cancelled by a newer push
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  unit:
+    name: unit · macOS (Apple Silicon)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Runner
+        run: uname -m && sw_vers && python --version
+      - name: ffmpeg
+        run: command -v ffmpeg || brew install ffmpeg
+      - name: Python packages (pinned)
+        run: python -m pip install -r requirements.lock.txt
+      - name: Static checks
+        run: |
+          python -m compileall -q backend scripts tests
+          bash -n setup.sh start.sh
+          python -c "import json; json.load(open('scripts/tts_assets.lock.json')); json.load(open('models/MANIFEST.json'))"
+      - name: No weights in the checkout
+        run: |
+          if git ls-files | grep -E '\.(cact|onnx|safetensors|bin|npz|gguf|pt|pth)$'; then echo "model weights are tracked"; exit 1; fi
+      - name: Unit tests (fakes only, no weights, no Discord)
+        run: |
+          env | grep -q '^ECHO_DISCORD_' && { echo "Discord settings present"; exit 1; } || true
+          python -m pytest -rs
