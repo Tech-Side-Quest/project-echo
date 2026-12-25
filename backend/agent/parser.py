@@ -84,14 +84,25 @@ def duration_seconds(t: str) -> float | None:
 WATCH_VERB = r"(?:watch\w*|monitor\w*|track\w*|protect\w*|guard\w*|keep an eye|keep eye|eye on|nazar\w*|dekhna|dekhte|dhyan\w*|nigrani)"
 # a stop phrase: the negating word and the watch verb at most three words apart (not ".*", which would swallow a
 # second, opposite phrase in the same transcript)
-STOP_RX = re.compile(r"\b(?:stop\w*|quit\w*|cancel\w*|don ?t|do not|no longer)\b(?:\s+\w+){0,3}?\s+(?:alert\w*|" + WATCH_VERB[3:] + r"\b"
+STOP_RX = re.compile(r"\b(?:stop\w*|quit\w*|cancel\w*|don ?t|do not|no longer|no need to|end|turn(?:ed)? off|switch(?:ed)? off|disable\w*)\b"
+                     r"(?:\s+\w+){0,3}?\s+(?:alert\w*|" + WATCH_VERB[3:] + r"\b"
                      r"|\b(?:unwatch|nazar mat rakh\w*|dekhna mat)\b"
                      r"|\b(?:dekhna|nigrani|monitor\w*|watch\w*|nazar)\s+(?:\w+\s+)?band\b"
                      r"|\b(?:delete|remove|hatao|hata do)\b(?:\s+\w+){0,3}?\s+(?:rule|rules|alert|alerts|watch)\b")
 START_RX = re.compile(r"\b(?:start|begin|keep|continue|resume)\b\s+(?:on\s+)?" + WATCH_VERB + r"\b"
                       r"|\b(?:watch|monitor|protect|guard|track)\b"
-                      r"|\b(?:keep an eye|eye on|nazar rakh\w*|dhyan rakh\w*|dekhte raho|dekhte rehna|nigrani shuru|nigrani rakh\w*)\b")
+                      r"|\b(?:keep an eye|keep eye|nazar rakh\w*|dhyan rakh\w*|dekhte raho|dekhte rehna|nigrani shuru|nigrani rakh\w*)\b")
+# Start evidence for creating a rule (issue #2). An explicit start phrase anywhere, or a bare watch verb in imperative
+# position at the start of the command ("watch my wallet", "could you watch my phone"). A bare watch verb later in
+# the sentence ("end the watch on my phone", heard as "and watch on my phone") is not evidence of start.
+START_EXPLICIT = re.compile(r"\b(?:start|begin|keep|continue|resume)\b\s+(?:on\s+)?" + WATCH_VERB + r"\b"
+                            r"|\b(?:keep an eye|keep eye|nazar rakh\w*|dhyan rakh\w*|dekhte raho|dekhte rehna|nigrani shuru|nigrani rakh\w*)\b")
+START_IMPERATIVE = re.compile(r"^(?:(?:please|pls|kindly|can you|could you|would you|will you|now)\s+)*"
+                              r"(?:watch|monitor|protect|guard|track)\b")
 DOUBLE_NEG = re.compile(r"\b(?:don ?t|do not|never|mat)\s+(?:stop|band)\b")
+# "anymore" / "no more" only make sense after a negation ("don't watch my phone anymore"). If the negation was lost
+# in transcription ("echo does watch my phone anymore"), the leftover marks the command as at least partly a stop.
+STOP_MARK = re.compile(r"\b(?:any ?more|no more)\b")
 
 
 def polarity(t: str) -> str | None:
@@ -100,16 +111,17 @@ def polarity(t: str) -> str | None:
     if DOUBLE_NEG.search(t):
         return "both"
     stop = bool(STOP_RX.search(t))
+    marked = bool(STOP_MARK.search(t))
     # positive watch phrases that are not just the verb inside a stop phrase
     rest = STOP_RX.sub(" ", t) if stop else t
     start = bool(START_RX.search(rest))
-    if stop and start:
+    if (stop or marked) and start:
         return "both"
     return "stop" if stop else "start" if start else None
 
 
 START_CUE = re.compile(r"\b(?:start\w*|begin\w*|keep\w*|resume\w*|continue\w*)\b")
-STOP_CUE = re.compile(r"\b(?:stop\w*|cancel\w*|quit|band|don ?t|do not|no longer|unwatch|delete|remove|hatao)\b")
+STOP_CUE = re.compile(r"\b(?:stop\w*|cancel\w*|quit|band|don ?t|do not|no longer|no need|any ?more|no more|turn(?:ed)? off|switch(?:ed)? off|disable\w*|unwatch|delete|remove|hatao)\b")
 
 
 def cue_words(t: str) -> set[str]:
@@ -231,6 +243,16 @@ class CommandParser:
                 return P("create_watch_rule", "watch-zone", condition="zone_new_object", zone_name=(zone.group(1) if zone else None))
             if re.search(r"\b(return to|come back to|back to) (?:my )?desk\b", t):
                 return P("create_watch_rule", "watch-person", condition="person_returned")
+            # Polarity needs positive evidence (issue #2). "<garbled word> watching my phone" is what a misheard
+            # "stop watching" looks like, so a watch verb alone never creates a rule: it needs an explicit start
+            # phrase ("start/keep/begin watching", "watch my phone", "keep an eye on", "nazar rakho") or the
+            # conditional alert form ("tell me if my wallet goes missing"). Otherwise ask; never guess.
+            alert_form = (cond_missing or cond_moved or cond_back) and re.search(
+                r"\b(alert me|notify me|tell me|remind me|let me know|bata\w*)\b", t)
+            start_evidence = polarity(t) == "start" and (START_EXPLICIT.search(t) or START_IMPERATIVE.match(t))
+            if not start_evidence and not alert_form and not special:
+                return Parsed("create_watch_rule", {}, "polarity-unclear", normalized=t, object_mention=noun,
+                              question="I didn't catch whether you said start or stop. Please say it again.")
             if not obj:
                 return Parsed("create_watch_rule", {}, "watch", normalized=t, object_mention=noun,
                               question=(f"I don't have an object called {noun} registered. Show it to me and say: remember this as my {noun}."

@@ -1,4 +1,8 @@
-"""Speech recognition: Whistle first, an optional local Whisper fallback for Hinglish.
+"""Speech recognition: Whisper small by default, Whistle as an optional low-latency mode (see docs/SPEECH.md).
+
+ECHO_SPEECH=whisper-small (default): push-to-talk commands go to faster-whisper small when it is installed.
+ECHO_SPEECH=whistle: Whistle first, Whisper small when its text does not parse, and Whisper small again to re-check
+any watch-rule change Whistle heard (issue #2: Whistle can confidently hear "stop" as "start").
 
 Measured in this project (see docs/EVALUATION_REPORT.md):
   * Whistle (16.9 MB, cactus-compute 4.3.1) is accurate and ~10 ms per short
@@ -194,8 +198,16 @@ class SpeechRecognizer:
                                      "Whisper large-v3-turbo · MLX fp16 (1.6 GB, 809 M params)", 1614)
         self.optional = {b.name: b for b in (turbo,) if b.installed()}
 
+    def default(self):
+        """The recogniser for requests that do not name one (push-to-talk): ECHO_SPEECH, if it is installed."""
+        if config.SPEECH == "whisper-small" and self.fallback is not None:
+            return self.fallback
+        return self.primary
+
     def get(self, name: str | None):
-        if not name or name == "whistle":
+        if not name:
+            return self.default()
+        if name == "whistle":
             return self.primary
         if name == "whisper-small" and self.fallback is not None:
             return self.fallback
@@ -222,4 +234,5 @@ class SpeechRecognizer:
                 "fallback": None if self.fallback is None else {
                     "name": self.fallback.name, "label": self.fallback.label, "loaded": self.fallback.model is not None,
                     "load_ms": self.fallback.load_ms, "error": self.fallback.error},
-                "fallback_setting": config.HINGLISH_FALLBACK, "backends": self.backends()}
+                "fallback_setting": config.HINGLISH_FALLBACK, "default": self.default().name, "speech_setting": config.SPEECH,
+                "backends": self.backends()}

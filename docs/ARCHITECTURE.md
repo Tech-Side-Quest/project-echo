@@ -7,9 +7,9 @@ All model inference runs on the laptop:
 | Model | Job | Size |
 |---|---|---|
 | Mirage | Vision | 21.6 MB |
-| Whistle | Speech-to-text | 16.9 MB |
+| Whistle | Speech-to-text, optional low-latency mode | 16.9 MB |
 | Needle 3 | Tool calling | 35.3 MB |
-| faster-whisper small | Hinglish fallback, optional | — |
+| faster-whisper small | Speech-to-text, default for voice commands (English + Hinglish) | 483.5 MB |
 
 The only network traffic is the optional Discord bot. Pinned revisions and SHA-256 hashes are in `models/MANIFEST.json`.
 
@@ -22,8 +22,8 @@ The only network traffic is the optional Discord bot. Pinned revisions and SHA-2
                                   │                                          ▲                            │
                                   └──▶ RuleEngine.on_event ── fire ──▶ AlertService ─▶ Outbox ─┬─ local (macOS notification)
                                                                                      (stored  ├─ voice  (local TTS, half-duplex)
- mic ─▶ AudioCapture (PTT/VAD, RAM only) ─▶ Whistle ─▶ Parser ─┐                     first)   └─ Discord bot (own thread+loop)
-                                      └─ Hinglish fallback ────┤                                          │
+ mic ─▶ AudioCapture (PTT/VAD, RAM only) ─▶ ASR ─▶ Parser ─────┐                     first)   └─ Discord bot (own thread+loop)
+                                      (Whisper small default) ─┤                                          │
  dashboard text / Discord slash cmd ───────────────────────────┼─▶ Orchestrator ─▶ Needle (only if        │
                                                                │                    parser abstains)      │
                                                                └─────▶ ToolRegistry.execute ─▶ Handlers ─┘
@@ -125,7 +125,7 @@ The six steps are emitted as `trace` events and drawn on the dashboard.
 
 - **Audio** (`audio/capture.py`). Push-to-talk (button or space bar), or voice activity detection with the "Echo …" wake phrase when the `hands_free` setting is on (off by default). Samples stay in RAM and are discarded after transcription. Raw audio is never written to disk.
 - **Half-duplex.** From the moment speech is queued until playback ends (plus a 0.45 s tail), microphone blocks are dropped, whichever TTS engine is active. The orchestrator also ignores any transcript that matches ECHO's own last reply (similarity > 0.6 within 4 s).
-- **Speech-to-text** (`audio/stt.py`). Whistle (English) runs first. If the parser can't map its text to a command, the same samples go to local faster-whisper small with `language="hi"` for Hinglish.
+- **Speech-to-text** (`audio/stt.py`, [SPEECH.md](SPEECH.md)). Since v0.2.0, push-to-talk uses local faster-whisper small with `language="hi"` and a Hinglish prompt (`ECHO_SPEECH=whisper-small`). With `ECHO_SPEECH=whistle`, Whistle (English, about 14 ms) runs first; if the parser can't map its text to a command, the same samples go to Whisper small, and a watch-rule change Whistle heard runs only if Whisper small reads the same action.
 - **Routing** (`agent/orchestrator.py`, `agent/parser.py`, `agent/needle.py`). The default is **parser-first**, chosen by measurement (see `EVALUATION_REPORT.md`):
   1. A deterministic English and Hinglish parser handles known phrasings in about 0.1 ms.
   2. When it abstains, Needle 3 proposes a call. A proposal with confidence ≥ 0.5 runs; 0.1–0.5 becomes a "did you mean …?" confirmation; below 0.1 it is refused.

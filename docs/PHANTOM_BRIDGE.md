@@ -54,12 +54,12 @@ Audio is 16 kHz mono float32, at most 15 s, finite samples only. It is never wri
 ## Speech recognition backends
 
 PHANTOM's Fusion Studio chooses which installed recogniser transcribes its utterances (`asr`). ECHO's own
-push-to-talk path is unaffected.
+push-to-talk path uses `ECHO_SPEECH` instead (Whisper small by default since v0.2.0; see [SPEECH.md](SPEECH.md)).
 
 | Name | Model | Where it runs | Notes |
 |---|---|---|---|
-| `whistle` | Whistle (Cactus, 16.9 MB) | CPU | ECHO's original recogniser; English only |
-| `whisper-small` | faster-whisper small, int8 (483.5 MB `model.bin`) | CPU | installed by `setup.sh` as the Hinglish fallback. **PHANTOM Fusion's default** |
+| `whistle` | Whistle (Cactus, 16.9 MB) | CPU | ECHO's original recogniser; English only. Watch-rule changes it hears are re-checked by Whisper small (v0.2.0) |
+| `whisper-small` | faster-whisper small, int8 (483.5 MB `model.bin`) | CPU | installed by `setup.sh`. **PHANTOM Fusion's default**, and ECHO's push-to-talk default |
 | `whisper-turbo` | Whisper large-v3-turbo, MLX fp16 (1,614 MB) | Apple GPU | optional: `pip install --no-deps -r requirements-turbo.txt` plus a one-time download (see that file). Best for Hindi, but it shares the GPU with PHANTOM's Falcon and slows PHANTOM's playback (measured in PHANTOM's `docs/EP006_ASR_RELIABILITY.md`) |
 
 A requested backend that is not installed falls back to Whistle, and the trace says so.
@@ -88,8 +88,9 @@ muted speech. Point PHANTOM at it with `PHANTOM_ECHO_URL=http://127.0.0.1:8766`.
 * **A rule that already had Discord keeps it.** `deny_channels` stops PHANTOM input from *adding* Discord; if a
   watch rule was created with Discord earlier, restarting it by voice keeps its channels.
 * The wake word is a filter on recognised text, not a security boundary.
-* **Whistle can hear "stop" as "start".** In PHANTOM's routing suite (synthetic voice, three runs out of three),
-  Whistle transcribed "Echo, stop monitoring SpongeBob" as "Echo, start monitoring Spongebob". The parser now
-  understands "monitoring", so ECHO created the rule, which is the opposite action. Before the EP.006 parser change
-  that text did not parse, and the Whisper fallback re-transcribed it correctly. Whisper small and turbo hear it
-  correctly; PHANTOM uses Whisper small by default. This also affects push-to-talk, which uses Whistle.
+* **Start/stop mishearing** ([#2](https://github.com/Tech-Side-Quest/project-echo/issues/2), addressed in v0.2.0).
+  Whistle transcribed "Echo, stop monitoring SpongeBob" as "Echo, start monitoring Spongebob" in PHANTOM's routing
+  suite (synthetic voice, 3 of 3 runs), and ECHO created the rule. Since v0.2.0, a rule change heard by Whistle runs
+  only if Whisper small reads the same action, and a watch verb without a clear start word asks again. A confident
+  mishearing by the recogniser you choose, or a leaked opposite command that replaces the selected person's words,
+  can still be acted on. Measurements: [SPEECH.md](SPEECH.md).

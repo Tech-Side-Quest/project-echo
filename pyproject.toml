@@ -1,6 +1,6 @@
 [project]
 name = "project-echo"
-version = "0.1.0"
+version = "0.2.0"
 description = "PROJECT ECHO — Tech Side Quest Experiment 003: a local, event-driven multimodal desk agent."
 requires-python = ">=3.12"
 license = { text = "MIT" }

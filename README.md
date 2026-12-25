@@ -9,9 +9,9 @@ All AI runs on the laptop. The only thing that needs the internet is Discord, an
 | Model | Job | Size |
 |---|---|---|
 | Mirage | Vision | 21.6 MB |
-| Whistle | Speech-to-text | 16.9 MB |
+| Whistle | Speech-to-text, optional low-latency mode (`ECHO_SPEECH=whistle`) | 16.9 MB |
 | Needle 3 | Tool calling | 35.3 MB |
-| Whisper small (faster-whisper, int8) | Optional Hinglish fallback; default recogniser for PHANTOM Fusion | 483.5 MB |
+| Whisper small (faster-whisper, int8) | Speech-to-text: default for voice commands (English + Hinglish) and for PHANTOM Fusion | 483.5 MB |
 | Whisper large-v3-turbo (MLX fp16) | Optional, only when PHANTOM Fusion selects it ([requirements-turbo.txt](requirements-turbo.txt)) | 1,614 MB |
 
 ECHO doesn't use any cloud AI API.
@@ -43,8 +43,9 @@ cd project-echo
 1. Creates `.venv`.
 2. Installs `requirements.lock.txt`.
 3. Downloads the Cactus models at the pinned revisions. `scripts/fetch_models.py` checks each SHA-256 and writes `models/MANIFEST.json`.
-4. Downloads Whisper small at a pinned revision. Skip this with `ECHO_HINGLISH_FALLBACK=off ./setup.sh`.
+4. Downloads Whisper small at a pinned revision: the default recogniser for voice commands. You can skip it with `ECHO_HINGLISH_FALLBACK=off ./setup.sh`; voice commands then use Whistle (English only, no start/stop re-check).
 5. Creates `.env` with mode 600, containing placeholders only.
+6. Downloads a neural voice only if you name one: `ECHO_TTS_ENGINES=hima_mlx ./setup.sh` (or `kokoro`, `indus`). Otherwise ECHO speaks with macOS `say`.
 
 `start.sh` checks the platform, venv, ffmpeg, model hashes, Hinglish fallback, `say`, voice models and espeak-ng, `.env` permissions, Discord configuration, the port and the cameras. It stops with a clear message if anything required is missing.
 
@@ -66,10 +67,10 @@ The **Present** button opens a presentation stage in 16:9 or 9:16 (with the Reel
 | Capability | Offline | Notes |
 |---|---|---|
 | Camera perception, matching, states, memory | ✓ | Mirage on the laptop |
-| Voice commands, English | ✓ | Whistle, push-to-talk; audio is never written to disk |
-| Voice commands, Hinglish | ✓ | Whisper small fallback, about 2.4 s; the weakest part (see the evaluation report) |
+| Voice commands, English | ✓ | Whisper small, push-to-talk, about 1.2 s; audio is never written to disk. `ECHO_SPEECH=whistle` answers questions in about 14 ms and re-checks rule changes with Whisper small ([docs/SPEECH.md](docs/SPEECH.md)) |
+| Voice commands, Hinglish | ✓ | Whisper small; the weakest part (see [docs/SPEECH.md](docs/SPEECH.md)) |
 | Typed commands (English and Hinglish) | ✓ | Deterministic parser, then Needle 3 |
-| Spoken replies and alerts (Hinglish) | ✓ | Local neural TTS: Hima TTS Nano Hindi MLX 8-bit, voice Siddharth (your choice; 165.5 MB, Apple GPU). Randomized Hinglish alert lines, with macOS `say` fallback. Half-duplex, so ECHO doesn't listen to itself. Trade-offs: [docs/VOICE_MODEL_EVALUATION.md](docs/VOICE_MODEL_EVALUATION.md) |
+| Spoken replies and alerts (Hinglish) | ✓ | macOS `say` out of the box. Optional local neural voices, downloaded only if you ask: Hima TTS Nano Hindi MLX 8-bit, voice Siddharth (`ECHO_TTS_ENGINES=hima_mlx ./setup.sh`; 165.5 MB, Apple GPU; licence "other" with no terms stated, see [MODEL_LICENSES.md](MODEL_LICENSES.md)) or Kokoro (`ECHO_TTS_ENGINES=kokoro`, Apache-2.0). Randomized Hinglish alert lines. Half-duplex, so ECHO doesn't listen to itself. Trade-offs: [docs/VOICE_MODEL_EVALUATION.md](docs/VOICE_MODEL_EVALUATION.md) |
 | Rules and local or voice alerts | ✓ | Rules persist in SQLite; each episode fires once |
 | Automation (Obsidian, timer, reminder, pause Music) | ✓ | Four allowlisted actions only |
 | **Discord alerts and remote commands** | ✗ **needs internet** | Optional. While offline, alerts wait in the outbox and are retried. Webhook delivery has been checked against a real Discord channel; **bot mode is not yet tested against a real server** (its tests use a mock transport). See [Discord notifications](#discord-notifications-optional). |
@@ -169,17 +170,24 @@ models/                weights (git-ignored) + MANIFEST.json
 ## Tests
 
 ```bash
-ECHO_FAST=1 .venv/bin/pytest -q                                  # 176 tests + 1 skipped (real Mirage), ~80 s; no real Discord requests (mocked)
+ECHO_FAST=1 .venv/bin/pytest -q                                  # 193 tests + 1 skipped (real Mirage), ~80 s; no real Discord requests (mocked)
 .venv/bin/pytest tests/test_integration_real_mirage.py -q         # real Mirage on a SYNTHETIC video, ~90 s
 ```
 
 ## Known issues
 
-- **Hinglish voice** worked for 6 of 9 test phrases (synthetic voice). Typed Hinglish is reliable. For the demo, rehearse the Hinglish voice line with your own voice, or send it as text over Discord.
-- **Whistle can hear "stop" as "start"** (push-to-talk and the optional `whistle` recogniser for PHANTOM): in a synthetic routing test it turned "Echo, stop monitoring SpongeBob" into "start monitoring", and ECHO created the rule. Check the trace's transcript; PHANTOM uses Whisper small by default. Details: [docs/PHANTOM_BRIDGE.md](docs/PHANTOM_BRIDGE.md#limits).
+- **Hinglish voice** is weak: 6 of 9 test phrases in the v0.1 evaluation, and 4 of 24 Hinglish start/stop commands in the v0.2 benchmark, where none executed the opposite action (synthetic voices). Typed Hinglish is reliable. For the demo, rehearse the Hinglish voice line with your own voice, or send it as text over Discord.
+- **Voice commands can still be misheard.** v0.2.0 fixed most cases where ECHO did the opposite of what was said ([#2](https://github.com/Tech-Side-Quest/project-echo/issues/2)): on a synthetic benchmark, opposite actions fell from 61 of 558 commands to 1, and from 35 to 15 of 144 on a set written after the first fix. If a recogniser confidently hears the opposite word, or a second voice's opposite command drowns yours out, ECHO can still act on it. Check the trace's transcript, and see [docs/SPEECH.md](docs/SPEECH.md).
 - **No real-world accuracy figure yet.** Vision is validated on synthetic videos and in live demos; see `docs/EVALUATION_REPORT.md` §7 for the protocol.
 - At start-up, the log may print `objc: Class AVFFrameReceiver is implemented in both …`. Two bundled copies of `libavdevice` (from OpenCV and PyAV) are loaded. ECHO captures through the ffmpeg command-line tool, so this is harmless.
 - The MacBook camera is opened at 30 fps and ffmpeg reduces it to 15, because AVFoundation rejects some of the rates the device lists.
 - **Calibrate before relying on alerts.** Without a calibration background, ECHO can't tell that the camera itself moved. If the laptop lid or the camera is tilted, the object can drop out of view and be reported missing. With calibration, a global shift marks the scene as `camera_moved` and misses are not counted. This happened in a live test: no calibration, someone at the desk, and Mirage suddenly labelling "ceiling" and "window".
 - When the Mac sleeps (lid closed), the camera stops. ECHO records CAMERA_UNAVAILABLE and never reports objects as missing. It doesn't prevent sleep.
 - Under heavy CPU load, Mirage slows from about 130 ms to about 450 ms per observation. Detection still works, just with more delay.
+
+## Licence
+
+ECHO's source code is released under the [MIT licence](LICENSE), © 2026 Harshit · Tech Side Quest. The MIT licence
+covers this repository's code only. Model weights are downloaded from their publishers and stay under their own
+terms ([MODEL_LICENSES.md](MODEL_LICENSES.md)). Bundled fonts and other third-party components are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
