@@ -127,8 +127,11 @@ function renderChips() {
   const m = st.models || {};
   setChip("mirage", m.mirage?.ready ? `ready · ${m.mirage.init_ms ?? "?"} ms init` : "loading", m.mirage?.ready ? "ok" : "warn");
   const sp = m.speech || {};
-  setChip("whistle", sp.primary?.loaded ? (sp.fallback ? `ready + hinglish fallback${sp.fallback.loaded ? "" : " (lazy)"}` : "ready") : "loading",
-    sp.primary?.loaded ? "ok" : "warn");
+  // the recogniser push-to-talk uses (ECHO_SPEECH; docs/SPEECH.md)
+  const small = sp.default === "whisper-small";
+  const spReady = small ? sp.fallback?.loaded : sp.primary?.loaded;
+  setChip("whistle", spReady ? (small ? "whisper small · ready" : (sp.fallback ? "whistle + whisper re-check" : "whistle · ready"))
+    : (small && sp.primary?.loaded ? "whisper small · warming up" : "loading"), spReady ? "ok" : "warn");
   setChip("needle", m.needle?.loaded ? `ready · ${st.router}` : (m.needle ? "loading" : "unavailable"), m.needle?.loaded ? "ok" : "warn");
   const dc = st.discord || {};
   S.discordConfigured = !!dc.configured;
@@ -418,8 +421,9 @@ function renderPerf() {
     ["Matching / object", lat("match_ms"), foot("match_ms")],
     ["Frame age at inference", lat("frame_age_at_inference_ms"), foot("frame_age_at_inference_ms")],
     ["Result age (frame → result)", lat("result_age_ms"), foot("result_age_ms")],
+    ["Whisper small STT", lat("whisper-small_ms"), foot("whisper-small_ms")],
     ["Whistle STT", lat("whistle_ms"), foot("whistle_ms")],
-    ["Hinglish fallback", lat("whisper_fallback_ms"), foot("whisper_fallback_ms")],
+    ["Whisper retry / re-check", lat("whisper_fallback_ms"), foot("whisper_fallback_ms")],
     ["Needle routing", lat("needle_ms"), foot("needle_ms")],
     ["Command end-to-end", lat("command_total_ms"), foot("command_total_ms")],
     ["Process memory", `${p.rss_mb ?? "—"}<small>MB</small>`, `RSS · pressure ${p.memory_pressure ?? "?"}`],
@@ -770,7 +774,7 @@ const STAGES = [
   { name: "LIVE PERCEPTION", panels: ["pView"], foot: "Mirage · on-device vision" },
   { name: "ENROLLMENT", panels: ["pView", "pObjects"], foot: "“Echo, remember this as my wallet”" },
   { name: "VISUAL MEMORY", panels: ["pObjects", "pEvents"], foot: "SQLite · observations, transitions, events" },
-  { name: "VOICE → TOOL CALL", panels: ["pAgent"], foot: "Whistle · Needle · validated tool registry" },
+  { name: "VOICE → TOOL CALL", panels: ["pAgent"], foot: "Whisper small · Needle · validated tool registry" },
   { name: "WATCH RULES", panels: ["pAgent", "pRules"], foot: "typed rules · no eval()" },
   { name: "TEMPORAL STATES", panels: ["pView", "pObjects"], foot: "present → missing candidate → confirmed missing" },
   { name: "ALERT DISPATCH", panels: ["pNotes", "pEvents"], foot: "outbox · retries · dedupe · expiry" },

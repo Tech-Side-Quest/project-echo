@@ -200,8 +200,8 @@ class Handlers:
                 return [], f"no registered object called {object_name!r}"
             r = [x for x in rules if x.target_id == obj["id"]]
             return r, None if r else f"no rules for {obj['name']}"
-        if len(rules) == 1:
-            return rules, None
+        # No object named: ask, even when only one rule exists. Guessing here turned an incomplete "stop watching"
+        # into deleting the built-in camera-failure rule (issue #2: incomplete commands never act).
         return [], "which rule? say the object name" if rules else "there are no rules"
 
     def create_watch_rule(self, a, ctx: Ctx) -> dict:

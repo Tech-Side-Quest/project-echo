@@ -53,6 +53,9 @@ HOST = os.environ.get("ECHO_HOST", "127.0.0.1")
 PORT = int(os.environ.get("ECHO_PORT", "8765"))
 THREADS = int(os.environ.get("ECHO_THREADS", "4"))
 HINGLISH_FALLBACK = os.environ.get("ECHO_HINGLISH_FALLBACK", "whisper-small").strip().lower()
+# Recogniser for push-to-talk commands (issue #2): "whisper-small" (default when installed) or "whistle" (low latency;
+# its state-changing commands are re-checked by Whisper small when that is installed). See docs/SPEECH.md.
+SPEECH = os.environ.get("ECHO_SPEECH", "whisper-small").strip().lower()
 DISPLAY_TZ = os.environ.get("ECHO_DISPLAY_TZ", "Asia/Kolkata")
 
 
