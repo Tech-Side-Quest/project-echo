@@ -3,6 +3,7 @@
     .venv/bin/python scripts/fetch_tts.py kokoro                 # the engine ECHO uses (see docs/VOICE_MODEL_EVALUATION.md)
     .venv/bin/python scripts/fetch_tts.py hima_onnx indus hima_mlx  # the other benchmarked engines (optional)
     .venv/bin/python scripts/fetch_tts.py --verify               # re-hash whatever is present, download nothing
+                                                                 # (exit 3 = no voice installed, which is fine)
 
 Every file comes from the Hugging Face revision pinned in scripts/tts_assets.lock.json and is SHA-256 checked;
 a mismatch deletes the file and fails. Only the listed files are downloaded, never the whole repository.
@@ -63,7 +64,11 @@ def main(argv: list[str]) -> int:
     if bad:
         print(f"unknown engine(s): {bad}; choose from {[k for k in LOCK if not k.startswith('_')]}", file=sys.stderr)
         return 2
-    results = [fetch(k, verify, optional) for k in keys if verify is False or (ROOT / LOCK[k]["folder"]).exists()]
+    present = [k for k in keys if verify is False or (ROOT / LOCK[k]["folder"]).exists()]
+    if verify and not present:
+        print("no neural voice installed (optional; ECHO speaks with macOS say)")
+        return 3
+    results = [fetch(k, verify, optional) for k in present]
     return 0 if all(results) else 1
 
 

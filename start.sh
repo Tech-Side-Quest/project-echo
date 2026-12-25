@@ -19,11 +19,14 @@ from backend.perception.mirage import verify_models
 r = verify_models()
 sys.exit(0 if r.get("verified") else 1)
 PY
-  .venv/bin/python -c "import faster_whisper" 2>/dev/null && ok "Hinglish fallback installed (Whisper small, local)" || warn "Hinglish fallback not installed: English voice commands only"
+  .venv/bin/python -c "import faster_whisper" 2>/dev/null && ok "Whisper small installed (voice commands, English + Hinglish)" || warn "Whisper small not installed: voice commands use Whistle (English only, no start/stop re-check; see docs/SPEECH.md)"
 fi
 command -v say >/dev/null && ok "macOS speech (say)" || warn "'say' not found: replies will be text-only"
-.venv/bin/python scripts/fetch_tts.py --verify >/dev/null 2>&1 && ok "local voice models verified (SHA-256)" || warn "voice model files missing or changed: ECHO falls back to macOS say (run ./setup.sh)"
-.venv/bin/python -c "import mlx.core" 2>/dev/null && ok "MLX (Hima alert voice on the Apple GPU)" || warn "MLX missing: the Hima MLX voice is unavailable, macOS say is used (./setup.sh)"
+.venv/bin/python scripts/fetch_tts.py --verify >/dev/null 2>&1; rc=$?
+if [[ $rc -eq 0 ]]; then ok "local voice models verified (SHA-256)"
+elif [[ $rc -eq 3 ]]; then ok "speech output: macOS say (optional neural voices: ECHO_TTS_ENGINES=kokoro ./setup.sh, see MODEL_LICENSES.md)"
+else warn "voice model files changed or incomplete: ECHO falls back to macOS say (re-run ./setup.sh)"; fi
+.venv/bin/python -c "import mlx.core" 2>/dev/null && ok "MLX (Apple GPU, used by the optional Hima voice)" || warn "MLX missing: the optional Hima MLX voice is unavailable, macOS say is used (./setup.sh)"
 command -v espeak-ng >/dev/null && ok "espeak-ng (only for the optional Kokoro voice)" || ok "espeak-ng not installed (only needed if you switch to Kokoro)"
 if [[ -f .env ]]; then
   perm=$(stat -f %Lp .env); [[ "$perm" == "600" ]] && ok ".env present (mode 600)" || warn ".env permissions are $perm; recommended: chmod 600 .env"

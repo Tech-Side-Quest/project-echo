@@ -169,15 +169,15 @@ class EchoApp:
         self.boot["phase"] = "ready"
         self._step("ready", True, f"dashboard on http://{config.HOST}:{config.PORT}")
         if self.stt.fallback is not None:
-            # warm the Hinglish fallback in the background so the first Hinglish command is not slow
+            # warm Whisper small in the background (the default recogniser, and Whistle mode's re-check)
             def warm():
                 t0 = time.perf_counter()
                 try:
                     self.stt.fallback.load()
-                    self._step("Whisper small (Hinglish fallback)", True, "local Hugging Face cache, int8 CPU",
+                    self._step("Whisper small (speech)", True, "local Hugging Face cache, int8 CPU",
                                round((time.perf_counter() - t0) * 1000))
                 except Exception as exc:
-                    self._step("Whisper small (Hinglish fallback)", False, f"{type(exc).__name__}: {exc}")
+                    self._step("Whisper small (speech)", False, f"{type(exc).__name__}: {exc}")
             threading.Thread(target=warm, daemon=True).start()
 
     # ------------------------------------------------------------------ voice output
@@ -200,6 +200,10 @@ class EchoApp:
         eng = self.tts.ensure_engine()
         if eng is not None:
             self._step(f"Speech output ({eng.label})", True, f"{eng.backend}, voice {eng.default_voice}", round((time.perf_counter() - t0) * 1000))
+        elif "missing:" in (getattr(self.tts, "last_error", "") or ""):
+            # an optional voice that was never downloaded (the default public install): not a failure
+            self._step("Speech output", True, f"macOS say (the optional {self.settings.voice.tts_engine} voice is not installed; "
+                                              f"see MODEL_LICENSES.md)")
         else:
             self._step("Speech output", False, f"{self.settings.voice.tts_engine} unavailable, using macOS say: {getattr(self.tts, 'last_error', '')}")
 
