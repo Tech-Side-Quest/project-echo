@@ -29,14 +29,28 @@ import numpy as np
 
 from ..core import clock
 from ..notifications import personality
-from .parser import WAKE, CommandParser, Parsed, normalize
+from .parser import WAKE, CommandParser, Parsed, cue_words, normalize, polarity
 from .tools import Ctx, Outcome
 
 log = logging.getLogger("echo.agent")
 
+# tools whose meaning is the opposite of a spoken start / stop verb (Needle must never be followed into them)
+STARTS = {"create_watch_rule", "resume_watch_rule"}
+STOPS = {"delete_watch_rule", "pause_watch_rule"}
+
 YES = re.compile(r"^(yes|yeah|yep|haan|haa|ha|han|ji|ok|okay|confirm|confirmed|do it|kar do|theek hai|sure|correct|first one|pehla)\b")
 NO = re.compile(r"^(no|nope|nahi|nahin|na|cancel|mat karo|stop|rehne do)\b")
 ORDINAL = {"first": 0, "pehla": 0, "one": 0, "second": 1, "doosra": 1, "dusra": 1, "two": 1, "third": 2, "teesra": 2, "three": 2}
+
+
+WAKE = re.compile(r"\b(echo|eko|ecco|eco|ekko|ekho)\b")
+WAKE_DEVANAGARI = {"इको", "ईको", "एको", "इक्को", "ऐको", "एक्को"}
+
+
+def addressed_to_echo(text: str) -> bool:
+    """The wake word within the first three words of the transcript (Latin, or Devanagari from a multilingual model)."""
+    words = re.sub(r"[^a-z\u0900-\u097f ]+", " ", (text or "").lower()).split()[:3]
+    return bool(WAKE.search(" ".join(words))) or any(w in WAKE_DEVANAGARI for w in words)
 
 
 class Trace:
@@ -65,7 +79,9 @@ class Orchestrator:
         self.parser = CommandParser()
         self.pending: dict | None = None         # waiting for yes/no: {"kind": "needle"|"registry", ...}
         self._lock = threading.Lock()
+        self._deny_channels: set[str] = set()
         self.last_trace: list[dict] = []
+        self.current_trace: Trace | None = None  # the command being handled now (read by the PHANTOM bridge)
 
     # ------------------------------------------------------------------ vocabulary
     def refresh_vocabulary(self) -> list[str]:
@@ -74,9 +90,25 @@ class Orchestrator:
         return [o["name"] for o in objs]
 
     # ------------------------------------------------------------------ audio entry
-    def handle_audio(self, samples: np.ndarray, source: str = "voice", how: str = "push-to-talk") -> dict:
+    def handle_audio(self, samples: np.ndarray, source: str = "voice", how: str = "push-to-talk", gate=None,
+                     require_wake: bool = False, deny_channels: set[str] | None = None, asr: str | None = None) -> dict:
+        """deny_channels: alert channels this input may not add to a rule (PHANTOM demo: Discord unless enabled).
+        asr: speech backend to use instead of Whistle (+ fallback), e.g. "whisper-turbo" (PHANTOM Fusion's selector)."""
         with self._lock:
+            self._deny_channels = set(deny_channels or ())
+            try:
+                return self._handle_audio(samples, source, how, gate, require_wake, asr)
+            finally:
+                self._deny_channels = set()
+
+    def _handle_audio(self, samples, source, how, gate, require_wake, asr=None) -> dict:
+        """gate: optional callable(transcript) -> reason | None, checked after transcription and before any tool
+        is chosen. A reason stops the utterance there (used by the PHANTOM bridge for stale selections).
+        require_wake: hands-free input (PHANTOM) is acted on only if the transcript of the recogniser in use (``asr``,
+        else Whistle) addresses ECHO by name in its first words; otherwise nothing else runs (no fallback, no router)."""
+        if True:  # the caller (handle_audio) holds self._lock
             tr = Trace(self.app.bus, source)
+            self.current_trace = tr
             dur = len(samples) / 16000
             rms = float(np.sqrt(np.mean(np.square(samples)))) if len(samples) else 0.0
             tr.step("VOICE INPUT", duration_s=round(dur, 2), rms=round(rms, 4), capture=how, stored_on_disk=False)
@@ -86,20 +118,33 @@ class Orchestrator:
                                                                     else "I didn't hear anything."), speak=True)
             names = self.refresh_vocabulary()
             stt = self.app.stt
+            rec = stt.get(asr) if asr else stt.primary
+            note = None
+            if rec is None:
+                rec, note = stt.primary, f"requested speech backend {asr!r} is not installed; used Whistle"
+            lang = "en" if rec is stt.primary else ("hi" if rec is stt.fallback else "en|hi")
             try:
-                w = stt.primary.transcribe(samples, language="en", keywords=["echo", *names])
+                w = rec.transcribe(samples, language=lang, keywords=["echo", *names])
             except Exception as exc:
-                tr.step("TRANSCRIPT", status="failed", error=str(exc))
+                tr.step("TRANSCRIPT", status="failed", model=getattr(rec, "label", None), error=f"{type(exc).__name__}: {exc}"[:300])
                 return self._finish(tr, None, None, "voice", reply="Speech recognition failed.", speak=True)
-            self.app.metrics.lat("whistle_ms").add(w["ms"])
-            tr.step("TRANSCRIPT", model=w["label"], text=w["text"], ms=w["ms"], language="en")
+            rec_name = getattr(rec, "name", "whistle")
+            self.app.metrics.lat(f"{rec_name}_ms" if rec is not stt.primary else "whistle_ms").add(w["ms"])
+            tr.step("TRANSCRIPT", model=w["label"], text=w["text"], ms=w["ms"], language=w.get("language") or lang,
+                    **({"note": note} if note else {}), **({"lang_probs": w["lang_probs"]} if w.get("lang_probs") else {}),
+                    **({"no_speech_prob": w["no_speech_prob"]} if "no_speech_prob" in w else {}))
             if self._is_echo(w["text"]):
                 tr.step("RESULT", status="ignored", reason="transcript matches ECHO's own last reply (self-echo guard)")
                 return {"ignored": True, "trace": tr.steps}
+            if require_wake and not addressed_to_echo(w["text"]):
+                tr.step("RESULT", status="ignored", reason="not addressed to ECHO (hands-free input needs the wake word)")
+                self.last_trace = tr.steps
+                return {"trace_id": tr.id, "ignored": True, "not_addressed": True, "transcript": w["text"],
+                        "stt_model": rec_name, "trace": tr.steps, "tool": None, "reply": None}
             text = w["text"]
             parsed = self.parser.parse(text)
-            stt_model = "whistle"
-            if not parsed.ok and parsed.question is None and stt.fallback is not None and not self._yes_no(text):
+            stt_model = rec_name
+            if rec is stt.primary and not parsed.ok and parsed.question is None and stt.fallback is not None and not self._yes_no(text):
                 try:
                     h = stt.fallback.transcribe(samples, language="hi", keywords=names)
                     self.app.metrics.lat("whisper_fallback_ms").add(h["ms"])
@@ -110,12 +155,23 @@ class Orchestrator:
                         text, parsed, stt_model = h["text"], hp, "whisper-small"
                 except Exception as exc:
                     tr.step("TRANSCRIPT", status="failed", model="whisper-small", error=f"{type(exc).__name__}: {exc}")
-            return self._route(tr, text, parsed, source, None, stt_model)
+            if gate is not None:
+                reason = gate(text)
+                if reason:
+                    tr.step("RESULT", status="ignored", reason=reason)
+                    self.last_trace = tr.steps
+                    return {"trace_id": tr.id, "gated": True, "gate_reason": reason, "transcript": text,
+                            "stt_model": stt_model, "trace": tr.steps, "tool": None, "reply": None}
+            out = self._route(tr, text, parsed, source, None, stt_model)
+            out.setdefault("transcript", text)
+            out.setdefault("stt_model", stt_model)
+            return out
 
     # ------------------------------------------------------------------ text entry
     def handle_text(self, text: str, source: str = "text", user_ref: str | None = None) -> dict:
         with self._lock:
             tr = Trace(self.app.bus, source)
+            self.current_trace = tr
             tr.step("TRANSCRIPT", model="typed" if source != "discord" else "discord message", text=text, ms=0)
             self.refresh_vocabulary()
             return self._route(tr, text, self.parser.parse(text), source, user_ref, None)
@@ -195,6 +251,15 @@ class Orchestrator:
                           "decision": nr.get("decision"), "ms": nr.get("ms")})
         if nr and nr.get("ok"):
             self.app.metrics.lat("needle_ms").add(nr["ms"])
+            nt = normalize(text)
+            pol, cues = polarity(nt), cue_words(nt)
+            if (nr.get("tool") in STOPS and (pol in ("start", "both") or "start" in cues)) or \
+                    (nr.get("tool") in STARTS and (pol in ("stop", "both") or "stop" in cues)):
+                # e.g. "start watching" routed by the model to delete_watch_rule: never act on, or offer, the opposite
+                tr.step("TOOL SELECTION", router="Needle 3 (35 MB)", tool=nr["tool"], confidence=nr["confidence"], ms=nr["ms"],
+                        decision=f"rejected: contradicts the spoken verb ({pol or '/'.join(sorted(cues))})", candidates=cands)
+                return self._finish(tr, None, None, source, reply="I'm not sure whether you said start or stop. Please say it again.",
+                                    speak=source == "voice", text=text, stt_model=stt_model, router="needle", candidates=cands)
             on = (nr.get("args") or {}).get("object_name")
             if on and nr.get("tool") != "register_object" and not self.app.store.resolve_object(on):
                 tr.step("TOOL SELECTION", router="Needle 3 (35 MB)", tool=nr["tool"], confidence=nr["confidence"], ms=nr["ms"],
@@ -244,6 +309,13 @@ class Orchestrator:
         return self._finish(tr, None, None, source, reply=reply, speak=source == "voice", text=text, stt_model=stt_model, candidates=cands)
 
     def _execute(self, tr: Trace, tool: str, args: dict, ctx: Ctx, text: str, stt_model, router: str) -> dict:
+        if self._deny_channels and tool == "create_watch_rule":
+            asked = list((args or {}).get("channels") or ["local", "voice"])
+            kept = [c for c in asked if c not in self._deny_channels] or ["local", "voice"]
+            if kept != asked:
+                tr.step("POLICY", removed=[c for c in asked if c not in kept],
+                        reason="alert channel not enabled for this input (PHANTOM demo: Discord is off unless enabled)")
+            args = {**(args or {}), "channels": kept}
         valid, err = self.app.registry.validate(tool, args)
         if err:
             tr.step("VALIDATED ARGUMENTS", status="failed", tool=tool, raw=args, error=err)
