@@ -148,6 +148,41 @@ def create_app(echo: EchoApp | None = None, start: bool = True) -> FastAPI:
             return {"ok": False, "error": "too short (hold the button while speaking)"}
         return await asyncio.to_thread(e.orchestrator.handle_audio, samples, "voice", "push-to-talk")
 
+    # ------------------------------------------------------------------ PHANTOM bridge (EP.006)
+    @app.post("/api/phantom/attention")
+    async def phantom_attention(body: dict):
+        try:
+            return E().phantom.update(str(body["session"])[:64], int(body["epoch"]), body.get("track"),
+                                      str(body.get("method") or "")[:20] or None, str(body.get("state") or "NONE")[:20])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(400, f"bad attention update: {exc}")
+
+    @app.post("/api/phantom/utterance")
+    async def phantom_utterance(body: dict):
+        try:
+            return await asyncio.to_thread(E().phantom.utterance, body)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(400, f"bad utterance: {exc}")
+
+    @app.post("/api/phantom/transcribe")
+    async def phantom_transcribe(body: dict):
+        try:
+            return await asyncio.to_thread(E().phantom.transcribe, body)
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(400, f"bad audio: {exc}")
+
+    @app.post("/api/phantom/asr")
+    async def phantom_asr(body: dict):
+        return await asyncio.to_thread(E().phantom.select_asr, body)
+
+    @app.post("/api/phantom/end")
+    async def phantom_end(body: dict):
+        return E().phantom.end(str(body.get("session", ""))[:64])
+
+    @app.get("/api/phantom/state")
+    async def phantom_state():
+        return E().phantom.state()
+
     @app.post("/api/ptt/cancel")
     async def ptt_cancel():
         if E().mic:

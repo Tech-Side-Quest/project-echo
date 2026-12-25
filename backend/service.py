@@ -83,6 +83,8 @@ class EchoApp:
                                  on_state=lambda speaking, text: self.bus.publish("speaking", {"speaking": speaking, "text": text}),
                                  pronunciations=self.pronunciations, player=None if start_hardware else (lambda audio, sr, cancel: None))
         self.stt = SpeechRecognizer()
+        from .integrations.phantom import PhantomBridge
+        self.phantom = PhantomBridge(self)
         self.needle: NeedleRouter | None = NeedleRouter()
         self.mic: Microphone | None = None
 

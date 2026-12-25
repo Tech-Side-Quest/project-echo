@@ -24,6 +24,14 @@ SCRIPT_MAP = {
     "अगर": "agar", "तो": "toh", "मुझे": "mujhe", "मुजे": "mujhe", "जाए": "jaaye", "जाये": "jaaye",
     "भाई": "bhai", "देखो": "dekho", "देखना": "dekhna", "बंद": "band", "करो": "karo", "नज़र": "nazar", "नजर": "nazar",
     "रखो": "rakho", "रखना": "rakhna", "याद": "yaad", "फोटो": "photo", "तस्वीर": "tasveer",
+    # EP.006 (multilingual Whisper writes Hindi in Devanagari): wake word, common objects, watch vocabulary
+    "इको": "echo", "ईको": "echo", "एको": "echo", "इक्को": "echo", "फ़ोन": "phone", "फोन": "phone", "मोबाइल": "phone",
+    "निगरानी": "nigrani", "शुरू": "shuru", "देखते": "dekhte", "रहो": "raho", "रहना": "rehna", "की": "ki", "का": "ka",
+    "करो": "karo", "कर": "kar", "मत": "mat", "पे": "pe",
+    # spelling variants Whisper writes for the same spoken word (phonetic duplicates only: never a word that could
+    # mean the opposite action; e.g. "बन" is NOT mapped to "band")
+    "राखो": "rakho", "राको": "rakho", "रखिए": "rakho", "बैंड": "band", "बैंद": "band", "देकना": "dekhna",
+    "वालिट": "wallet", "वॉलिट": "wallet", "वालेप": "wallet", "किदर": "kidhar",
     "میرا": "mera", "آخری": "aakhri", "بار": "baar", "کب": "kab", "دکھا": "dikha", "تھا": "tha",
 }
 HINDI_ALIASES = {"batua": "wallet", "battua": "wallet", "chabi": "keys", "chaabi": "keys", "chabiyan": "keys",
@@ -73,6 +81,43 @@ def duration_seconds(t: str) -> float | None:
     return n * 60
 
 
+WATCH_VERB = r"(?:watch\w*|monitor\w*|track\w*|protect\w*|guard\w*|keep an eye|keep eye|eye on|nazar\w*|dekhna|dekhte|dhyan\w*|nigrani)"
+# a stop phrase: the negating word and the watch verb at most three words apart (not ".*", which would swallow a
+# second, opposite phrase in the same transcript)
+STOP_RX = re.compile(r"\b(?:stop\w*|quit\w*|cancel\w*|don ?t|do not|no longer)\b(?:\s+\w+){0,3}?\s+(?:alert\w*|" + WATCH_VERB[3:] + r"\b"
+                     r"|\b(?:unwatch|nazar mat rakh\w*|dekhna mat)\b"
+                     r"|\b(?:dekhna|nigrani|monitor\w*|watch\w*|nazar)\s+(?:\w+\s+)?band\b"
+                     r"|\b(?:delete|remove|hatao|hata do)\b(?:\s+\w+){0,3}?\s+(?:rule|rules|alert|alerts|watch)\b")
+START_RX = re.compile(r"\b(?:start|begin|keep|continue|resume)\b\s+(?:on\s+)?" + WATCH_VERB + r"\b"
+                      r"|\b(?:watch|monitor|protect|guard|track)\b"
+                      r"|\b(?:keep an eye|eye on|nazar rakh\w*|dhyan rakh\w*|dekhte raho|dekhte rehna|nigrani shuru|nigrani rakh\w*)\b")
+DOUBLE_NEG = re.compile(r"\b(?:don ?t|do not|never|mat)\s+(?:stop|band)\b")
+
+
+def polarity(t: str) -> str | None:
+    """'start', 'stop', 'both' or None for a normalised utterance. 'both' (e.g. a transcript that caught the selected
+    person's "start watching" and a leaked "stop watching") must never be resolved by guessing."""
+    if DOUBLE_NEG.search(t):
+        return "both"
+    stop = bool(STOP_RX.search(t))
+    # positive watch phrases that are not just the verb inside a stop phrase
+    rest = STOP_RX.sub(" ", t) if stop else t
+    start = bool(START_RX.search(rest))
+    if stop and start:
+        return "both"
+    return "stop" if stop else "start" if start else None
+
+
+START_CUE = re.compile(r"\b(?:start\w*|begin\w*|keep\w*|resume\w*|continue\w*)\b")
+STOP_CUE = re.compile(r"\b(?:stop\w*|cancel\w*|quit|band|don ?t|do not|no longer|unwatch|delete|remove|hatao)\b")
+
+
+def cue_words(t: str) -> set[str]:
+    """Bare start / stop words anywhere in a normalised utterance, even when the rest of it is garbled
+    ("echo start sucking my phone"). Used only to veto a model's choice, never to choose."""
+    return {k for k, rx in (("start", START_CUE), ("stop", STOP_CUE)) if rx.search(t)}
+
+
 class CommandParser:
     def __init__(self, object_names: list[tuple[str, list[str]]] | None = None) -> None:
         self.set_objects(object_names or [])
@@ -108,7 +153,7 @@ class CommandParser:
             return None
         word = m.group(1)
         stop = {"desk", "rule", "rules", "camera", "last", "picture", "photo", "own", "kidhar", "kahan", "gayab", "hai", "tha",
-                "kab", "ko", "pe", "aakhri", "baar", "usual", "phone", "discord"}
+                "kab", "ko", "pe", "aakhri", "baar", "usual", "phone", "discord", "echo", "eco", "ekko", "ecco"}
         return None if word in stop else HINDI_ALIASES.get(word, word)
 
     def parse(self, text: str) -> Parsed:
@@ -146,14 +191,18 @@ class CommandParser:
                 if name and len(name) <= 30 and name not in ("it", "this", "that", "object", "isko", "ise", "ye", "yeh"):
                     return P("register_object", "enroll", name=name)
 
+        # -- start and stop in one utterance (two voices, or a garbled transcript): never pick one
+        if polarity(t) == "both":
+            return Parsed(None, {}, "conflict", normalized=t, object_mention=noun,
+                          question="I heard both start and stop. Please say it again.")
+
         # -- stop watching
-        if re.search(r"\b(stop|quit|cancel|don ?t|do not|no longer|band)\b.*\b(watch\w*|monitor\w*|track\w*|dekhna|nazar|alert\w*)\b", t) \
-                or re.search(r"\b(unwatch|nazar mat rakh\w*|dekhna band)\b", t) \
-                or re.search(r"\b(delete|remove|hatao|hata do)\b.*\b(rule|rules|alert|alerts|watch)\b", t):
-            if not obj:
+        if STOP_RX.search(t):
+            if not obj and noun:
                 return Parsed("delete_watch_rule", {}, "unwatch", normalized=t, object_mention=noun,
-                              question=f"Which object should I stop watching?" if not noun else f"I don't know an object called {noun}.")
-            return P("delete_watch_rule", "unwatch", object_name=obj)
+                              question=f"I don't know an object called {noun}.")
+            # no object named ("stop monitoring now"): the handler acts only if exactly one rule exists, else asks
+            return P("delete_watch_rule", "unwatch", **({"object_name": obj} if obj else {}))
 
         # -- pause / resume
         if re.search(r"\b(pause|snooze|mute)\b.*\b(rule|watch\w*|monitor\w*|alert\w*|this)\b", t) or re.search(r"\bpause\b", t) and duration_seconds(t):
@@ -168,13 +217,13 @@ class CommandParser:
             return P("resume_watch_rule", "resume", **({"object_name": obj} if obj else {}))
 
         # -- watch / alert rules
-        watch_words = re.search(r"\b(watch|monitor|keep an eye|keep eye|eye on|nazar rakh\w*|dhyan rakh\w*|track|guard|alert me|notify me|tell me|remind me|let me know|bata\w*)\b", t)
+        watch_words = re.search(r"\b(watch\w*|monitor\w*|keep an eye|keep eye|eye on|nazar rakh\w*|dhyan rakh\w*|track\w*|guard\w*|protect\w*|dekhte raho|nigrani|alert me|notify me|tell me|remind me|let me know|bata\w*)\b", t)
         special = re.search(r"\b(new object|something new|kuch naya|return to (?:my )?desk|come back to (?:my )?desk|back to (?:my )?desk)\b", t)
         cond_missing = re.search(r"\b(disappear\w*|gayab|missing|goes missing|go missing|taken|removed|gone|leaves)\b", t)
         cond_moved = re.search(r"\b(moves?|moved|relocat\w*|location change\w*|usual (?:place|location)|hil\w*)\b", t)
         cond_back = re.search(r"\b(reappear\w*|comes back|come back|returns?|wapas|back on)\b", t)
-        if watch_words and (special or cond_missing or cond_moved or cond_back or re.search(r"\b(watch|monitor|keep an eye|eye on|nazar|dhyan|guard|track)\b", t)) \
-                and (special or not re.search(r"\b(where|kidhar|kahan|when|kab|what are you)\b", t)
+        if watch_words and (special or cond_missing or cond_moved or cond_back or re.search(r"\b(watch\w*|monitor\w*|keep an eye|eye on|nazar|dhyan|guard\w*|protect\w*|track\w*|dekhte raho|nigrani)\b", t)) \
+                and (special or not re.search(r"\b(where|kidhar|kahan|when|kab|what are you|are you)\b", t)
                      or ((cond_missing or cond_moved or cond_back) and re.search(r"\b(tell me|alert me|notify me|let me know|remind me|bata\w*)\b", t)
                          and not re.search(r"\b(where|kidhar|kahan|what are you|when did|kab hua)\b", t))):
             if re.search(r"\b(new object|something new|kuch naya)\b", t):
@@ -187,7 +236,12 @@ class CommandParser:
                               question=(f"I don't have an object called {noun} registered. Show it to me and say: remember this as my {noun}."
                                         if noun else "Which object should I watch?"))
             cond = "object_reappeared" if cond_back and not cond_missing else ("object_moved" if cond_moved and not cond_missing else "object_missing")
-            chans = ["local", "voice"] + (["discord"] if re.search(r"\b(discord|phone|remote|mobile)\b", t) else [])
+            # "tell me on my phone" asks for Discord; "watch my phone" names the object
+            t_wo_obj = t
+            for v, name in self.vocab:
+                if name == obj:
+                    t_wo_obj = re.sub(rf"\b{re.escape(v)}\b", " ", t_wo_obj)
+            chans = ["local", "voice"] + (["discord"] if re.search(r"\b(discord|phone|remote|mobile)\b", t_wo_obj) else [])
             return P("create_watch_rule", "watch", object_name=obj, condition=cond, channels=chans)
 
         # -- rules list
