@@ -190,3 +190,19 @@ def test_a_stop_without_an_object_never_guesses_the_rule(app):
     assert len(app.rules.list()) == n                   # still asks which rule
     orch.handle_text("echo stop watching my phone", source="text")
     assert len(app.rules.list()) == n - 1
+
+
+def test_two_wake_words_in_one_rule_change_ask_again(app, monkeypatch):
+    """Measured with a second voice leaking in: Whisper transcribed the leaked command, often looping
+    ("echo, keep an eye on my wallet, please echo, keep an eye on my wallet ...")."""
+    from backend import config
+    monkeypatch.setattr(config, "SPEECH", "whisper-small")
+    app.store.create_object("wallet")
+    app.monitor.load_objects()
+    app.stt.fallback = Named("echo keep an eye on my wallet please echo keep an eye on my wallet please", "whisper-small")
+    out = app.orchestrator.handle_audio(audio(), "voice", "test")
+    assert out.get("tool") is None and "more than one command" in out["reply"]
+    assert not object_rules(app)
+    app.stt.fallback = Named("echo, keep an eye on my wallet, please", "whisper-small")
+    out = app.orchestrator.handle_audio(audio(), "voice", "test")
+    assert out["tool"] == "create_watch_rule" and out["ok"]

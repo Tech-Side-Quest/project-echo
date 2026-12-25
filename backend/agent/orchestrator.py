@@ -38,6 +38,9 @@ log = logging.getLogger("echo.agent")
 STARTS = {"create_watch_rule", "resume_watch_rule"}
 STOPS = {"delete_watch_rule", "pause_watch_rule"}
 VERIFY_TOOLS = STARTS | STOPS   # rule changes whose polarity a misheard word can invert (issue #2)
+# the wake word, as recognisers write it; two in one utterance mean two commands (a second voice leaking in) or a
+# recogniser looping, so a rule change in such a transcript is not acted on (issue #2)
+WAKE_ANY = re.compile(r"\b(?:echo|eco|ecco|ekko|eko)\b|इको|ईको|एको|इक्को")
 
 YES = re.compile(r"^(yes|yeah|yep|haan|haa|ha|han|ji|ok|okay|confirm|confirmed|do it|kar do|theek hai|sure|correct|first one|pehla)\b")
 NO = re.compile(r"^(no|nope|nahi|nahin|na|cancel|mat karo|stop|rehne do)\b")
@@ -157,6 +160,11 @@ class Orchestrator:
                         text, parsed, stt_model = h["text"], hp, "whisper-small"
                 except Exception as exc:
                     tr.step("TRANSCRIPT", status="failed", model="whisper-small", error=f"{type(exc).__name__}: {exc}")
+            if parsed.ok and parsed.tool in VERIFY_TOOLS and len(WAKE_ANY.findall(text.lower())) >= 2:
+                tr.step("SAFEGUARD", rule="more than one wake word", text=text,
+                        reason="two commands or a repeating transcript: a rule change is not guessed from it")
+                return self._finish(tr, None, None, source, speak=source == "voice", text=text, stt_model=stt_model,
+                                    router="safeguard", reply="I heard more than one command. Please say it again, one at a time.")
             if rec is stt.primary and stt_model == "whistle" and parsed.ok and parsed.tool in VERIFY_TOOLS \
                     and stt.fallback is not None:
                 # Issue #2: Whistle can confidently hear "stop" as "start". A rule change it heard is acted on only if
