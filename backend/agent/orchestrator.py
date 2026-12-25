@@ -104,8 +104,8 @@ class Orchestrator:
     def _handle_audio(self, samples, source, how, gate, require_wake, asr=None) -> dict:
         """gate: optional callable(transcript) -> reason | None, checked after transcription and before any tool
         is chosen. A reason stops the utterance there (used by the PHANTOM bridge for stale selections).
-        require_wake: hands-free input (PHANTOM) is acted on only if Whistle's transcript addresses ECHO by name in
-        its first words; otherwise nothing else runs (no fallback model, no router)."""
+        require_wake: hands-free input (PHANTOM) is acted on only if the transcript of the recogniser in use (``asr``,
+        else Whistle) addresses ECHO by name in its first words; otherwise nothing else runs (no fallback, no router)."""
         if True:  # the caller (handle_audio) holds self._lock
             tr = Trace(self.app.bus, source)
             self.current_trace = tr
